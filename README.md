@@ -1,5 +1,13 @@
 <img src="docs/img/pblab-header-stages.png" alt="pblab: assemble, align, call" width="100%">
 
+> [!IMPORTANT]
+> **Early access.** pblab is a research project by Armin Töpfer at PacBio. The tools are experiments in fast HiFi
+> analysis. They are tested on public data, and they still change from release to release. They are not supported
+> PacBio products.
+>
+> Send questions, bug reports and results to [armin@pacb.com](mailto:armin@pacb.com). PacBio Technical Support and
+> other PacBio staff cannot help with pblab, so please do not contact them about it.
+
 Fast tools for PacBio HiFi data, built to work together:
 
 - **pbalign** aligns reads and contigs
