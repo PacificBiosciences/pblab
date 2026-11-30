@@ -2,7 +2,7 @@
 
 The important changes of each pblab release, newest first. The commits of each build: [Method](docs/method.md#versions).
 
-## Next release (bundle 20261130)
+## 20261130 (2026-11-30)
 
 - pbhifiasm assembles about 1.5x faster, with the same contigs.
 - pbdv needs less memory: pbdv somatic now runs on a 32 GiB GPU instance. The calls are the same.

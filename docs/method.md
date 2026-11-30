@@ -36,16 +36,16 @@
 
 ## Versions
 
-Measured 2026-11-25, 2026-11-26 and 2026-11-30 (pbhifiasm). Release [20261126b](../README.md#downloads) ships these builds:
+Measured 2026-11-25 to 2026-11-30. Release [20261130](../README.md#downloads) ships these builds:
 
 | Tool      | Commit  | Note                                                                                                               |
 | --------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
 | pbalign   | beab3d9 | the other genomes, Cheapest and the BAMs of pbcall and pbdv ran ed11c12, the version before, with the same records |
-| pbhifiasm | a0fc035 | the CPU build; Fastest and Cheapest ran 0de7573 (2026-11-30), a later version with the same contigs                |
-| pbdv      | eb4c1ca | Cheapest ran another build of the same commit                                                                      |
-| pbhappy   | 92cce05 |                                                                                                                    |
-| pbtruvari | 1a4cf4b |                                                                                                                    |
-| pbsamoa   | e0b0f08 |                                                                                                                    |
+| pbhifiasm | 0de7573 | the CPU build                                                                                                      |
+| pbdv      | 24d4f71 | Fastest ran eb4c1ca and Cheapest 524b26f, with the same VCF (the later commits change the help and small hosts)    |
+| pbhappy   | 5ea929c |                                                                                                                    |
+| pbtruvari | d7ea9d0 |                                                                                                                    |
+| pbsamoa   | ac74906 |                                                                                                                    |
 | pbcall    | 343a246 | preview metrics, not part of the release; with its panel (221 samples, without HG002, HG003, HG004)                |
 
 All report version 26.3.99. Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#3-software)).
