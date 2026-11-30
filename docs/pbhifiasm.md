@@ -14,8 +14,8 @@ One AMD EPYC 9755 CPU, 128 cores + SMT, `-j 256`; one warmup run per data set, t
 
 | Reads | Time         | CPU time | Peak memory |
 | ----- | ------------ | -------- | ----------- |
-| 60 Gb | **2:12 min** | 8.0 h    | 85 GiB      |
-| 90 Gb | **4:18 min** | 16.4 h   | 125 GiB     |
+| 60 Gb | **1:26 min** | 5.2 h    | 102 GiB     |
+| 90 Gb | **2:42 min** | 10.2 h   | 141 GiB     |
 
 The contigs (the warmup run gave the same):
 
@@ -28,17 +28,17 @@ The contigs (the warmup run gave the same):
 
 ### Cheapest
 
-AWS EC2 m7a.16xlarge spot instance (64 cores, 256 GiB, `-j 64`), us-east-1b, 2026-11-25, at the spot price of
-that day ($0.987/h). Compute cost: the pbhifiasm run itself at the spot price of the instance. The contigs are the
-same as those of Fastest above (the same md5s).
+AWS EC2 m7a.16xlarge spot instances (64 cores, 256 GiB, `-j 64`), us-east-1c, 2026-11-30, at the spot price of
+that day ($0.8653/h); the mean of 2 instances per data set. Compute cost: the pbhifiasm run itself at the spot price
+of the instance. The contigs are the same as those of Fastest above (the same md5s).
 
 | Reads | pbhifiasm time | Compute cost | Peak memory |
 | ----- | -------------- | ------------ | ----------- |
-| 60 Gb | **6:14 min**   | **$0.102**   | 78 GiB      |
-| 90 Gb | **12:24 min**  | **$0.204**   | 115 GiB     |
+| 60 Gb | **3:56 min**   | **$0.057**   | 79 GiB      |
+| 90 Gb | **7:54 min**   | **$0.114**   | 113 GiB     |
 
 The whole instance, from launch to shutdown (start, fetch of the reads and pbhifiasm from S3, assembly, upload of the
-contig GFAs to S3): 60 Gb 7:59 min ($0.131), 90 Gb 14:16 min ($0.235).
+contig GFAs to S3): 60 Gb 5:42 min ($0.082), 90 Gb 9:45 min ($0.140).
 
 The contigs on GRCh38: [pbalign, Contig Alignment](pbalign.md#contig-alignment).
 

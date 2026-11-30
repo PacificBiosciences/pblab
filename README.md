@@ -23,7 +23,7 @@ Time per genome on one AMD EPYC 9755 CPU, 128 cores + SMT (256 vCPU); pbcall and
 | ------------------------------ | --------------------------- | ------------ | ------------ | ------------ |
 | [pbalign](docs/pbalign.md)     | Alignment, unsorted BAM     | preview      | **21 s**     | **32 s**     |
 |                                | Alignment, sorted BAM + BAI |              | **27 s**     | **40 s**     |
-| [pbhifiasm](docs/pbhifiasm.md) | Assembly, both haplotypes   | preview      | **2:12 min** | **4:18 min** |
+| [pbhifiasm](docs/pbhifiasm.md) | Assembly, both haplotypes   | preview      | **1:26 min** | **2:42 min** |
 | [pbcall](docs/pbcall.md)       | SNV, indel and SV calling   | experimental | **48 s**     | **1:03 min** |
 | [pbdv](docs/pbdv.md)           | Small-variant calling       | preview      | **29 s**     | **33 s**     |
 | [pbhappy](docs/pbhappy.md)     | Small-variant benchmarking  | preview      | **12 s**     | **15 s**     |
@@ -31,7 +31,7 @@ Time per genome on one AMD EPYC 9755 CPU, 128 cores + SMT (256 vCPU); pbcall and
 
 ## Cheapest
 
-A genome in the cloud: reads to sorted BAM, then the variants, one step after the other on AWS EC2 spot instances, us-east-1, 2026-11-25. Compute cost: the run of the tool itself at the spot price of the day; the whole instance (start, fetch from S3, upload to S3) is on the tool pages. The last three rows are the assembly route (workflow B of [Accuracy](docs/accuracy.md)): the assembly from the reads, its contigs on GRCh38 and the lift of the reads (one pbalign step, with the contig index), then pbcall with the lifted reads and the contigs; it needs no separate alignment. The steps after the assembly ran on one instance.
+A genome in the cloud: reads to sorted BAM, then the variants, one step after the other on AWS EC2 spot instances, us-east-1, 2026-11-25 (pbhifiasm: 2026-11-30). Compute cost: the run of the tool itself at the spot price of the day; the whole instance (start, fetch from S3, upload to S3) is on the tool pages. The last three rows are the assembly route (workflow B of [Accuracy](docs/accuracy.md)): the assembly from the reads, its contigs on GRCh38 and the lift of the reads (one pbalign step, with the contig index), then pbcall with the lifted reads and the contigs; it needs no separate alignment. The steps after the assembly ran on one instance.
 
 **60 Gb**
 
@@ -40,7 +40,7 @@ A genome in the cloud: reads to sorted BAM, then the variants, one step after th
 | Align + sort                        | pbalign   | m7a.16xlarge      | 59 s     | $0.015       |
 | SNVs, indels, SVs                   | pbcall    | m7a.16xlarge      | 3:19 min | $0.042       |
 | Small variants                      | pbdv      | g6.2xlarge (1 L4) | 5:42 min | $0.077       |
-| Assembly                            | pbhifiasm | m7a.16xlarge      | 6:14 min | $0.102       |
+| Assembly                            | pbhifiasm | m7a.16xlarge      | 3:56 min | $0.057       |
 | Contigs on GRCh38 + lift            | pbalign   | m7a.16xlarge      | 5:29 min | $0.085       |
 | SNVs, indels, SVs with the assembly | pbcall    | m7a.16xlarge      | 3:39 min | $0.057       |
 
@@ -51,7 +51,7 @@ A genome in the cloud: reads to sorted BAM, then the variants, one step after th
 | Align + sort                        | pbalign   | m7a.16xlarge      | 1:28 min  | $0.023       |
 | SNVs, indels, SVs                   | pbcall    | m7a.16xlarge      | 4:49 min  | $0.061       |
 | Small variants                      | pbdv      | g6.2xlarge (1 L4) | 7:00 min  | $0.096       |
-| Assembly                            | pbhifiasm | m7a.16xlarge      | 12:24 min | $0.204       |
+| Assembly                            | pbhifiasm | m7a.16xlarge      | 7:54 min  | $0.114       |
 | Contigs on GRCh38 + lift            | pbalign   | m7a.16xlarge      | 9:25 min  | $0.118       |
 | SNVs, indels, SVs with the assembly | pbcall    | m7a.16xlarge      | 5:12 min  | $0.065       |
 
@@ -61,7 +61,7 @@ A genome in the cloud: reads to sorted BAM, then the variants, one step after th
 | Workflow                               | 60 Gb                 | 90 Gb                 |
 | -------------------------------------- | --------------------- | --------------------- |
 | A: pbalign → pbcall                    | 4:18 min, **$0.057**  | 6:17 min, **$0.084**  |
-| B: pbhifiasm → contigs + lift → pbcall | 15:22 min, **$0.244** | 27:01 min, **$0.387** |
+| B: pbhifiasm → contigs + lift → pbcall | 13:04 min, **$0.199** | 22:31 min, **$0.297** |
 | C: pbalign → pbdv                      | 6:41 min, **$0.092**  | 8:28 min, **$0.119**  |
 
 [Method](docs/method.md).
@@ -98,7 +98,7 @@ precision, FN and FP: [Accuracy](docs/accuracy.md).
 
 ## Downloads
 
-Release [20261126b](https://github.com/PacificBiosciences/pblab/releases/tag/20261126b): pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99 for Linux x86-64, the builds that made the numbers of these pages ([Method](docs/method.md#versions)). pbcall is experimental and not part of it. glibc 2.17 or newer; pbdv on a GPU needs an NVIDIA driver.
+Release [20261126b](https://github.com/PacificBiosciences/pblab/releases/tag/20261126b): pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99 for Linux x86-64, the builds that made the numbers of these pages, except pbhifiasm: its numbers are from a newer build with the same contigs ([Method](docs/method.md#versions)). pbcall is experimental and not part of it. glibc 2.17 or newer; pbdv on a GPU needs an NVIDIA driver.
 
 ```bash
 curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261126b/pblab-20261126b-linux-x86_64.tar.xz

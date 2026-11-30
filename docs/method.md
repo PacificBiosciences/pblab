@@ -25,8 +25,8 @@
 - pbhifiasm (Fastest): 1 warmup run, then 1 timed run; both gave the same contigs.
 - All other Fastest rows (contig alignment, lift, pbcall, pbdv, pbhappy, pbtruvari, the other genomes): one timed run
   each, after the inputs were read into memory.
-- Cheapest: each instance starts cold. pbalign: the mean of 3 instances per data set; pbhifiasm, pbcall, pbdv and the
-  assembly route: one instance per data set.
+- Cheapest: each instance starts cold. pbalign: the mean of 3 instances per data set; pbhifiasm: the mean of
+  2 instances per data set; pbcall, pbdv and the assembly route: one instance per data set.
 - Time is the wall clock of the tool's command; peak memory is max RSS. The tool pages also give the whole instance
   of Cheapest, from launch to shutdown.
 - Compute cost = the time of the tool's run x the spot price per hour of the instance on the day of the run
@@ -36,12 +36,12 @@
 
 ## Versions
 
-Measured 2026-11-25 and 2026-11-26. Release [20261126b](../README.md#downloads) ships these builds:
+Measured 2026-11-25, 2026-11-26 and 2026-11-30 (pbhifiasm). Release [20261126b](../README.md#downloads) ships these builds:
 
 | Tool      | Commit  | Note                                                                                                               |
 | --------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
 | pbalign   | beab3d9 | the other genomes, Cheapest and the BAMs of pbcall and pbdv ran ed11c12, the version before, with the same records |
-| pbhifiasm | a0fc035 | the CPU build                                                                                                      |
+| pbhifiasm | a0fc035 | the CPU build; Fastest and Cheapest ran 0de7573 (2026-11-30), a later version with the same contigs                |
 | pbdv      | eb4c1ca | Cheapest ran another build of the same commit                                                                      |
 | pbhappy   | 92cce05 |                                                                                                                    |
 | pbtruvari | 1a4cf4b |                                                                                                                    |
