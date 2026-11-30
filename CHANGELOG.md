@@ -14,7 +14,7 @@ The important changes of each pblab release, newest first. The commits of each b
 
 - New tool: pbhifiasm, the HiFi assembler (CPU only, one command).
 - The aligner pbweave is now pbalign.
-- Research Use Only; pbcall stays experimental and is not part of the release.
+- pbcall: preview metrics only.
 - Replaces release 20261126.
 
 ## 20261021 (2026-10-21)
