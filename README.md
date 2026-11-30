@@ -98,7 +98,7 @@ precision, FN and FP: [Accuracy](docs/accuracy.md).
 
 ## Downloads
 
-Release [20261126b](https://github.com/PacificBiosciences/pblab/releases/tag/20261126b): pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99 for Linux x86-64, the builds that made the numbers of these pages, except pbhifiasm: its numbers are from a newer build with the same contigs ([Method](docs/method.md#versions)). pbcall is experimental and not part of it. glibc 2.17 or newer; pbdv on a GPU needs an NVIDIA driver.
+Release [20261126b](https://github.com/PacificBiosciences/pblab/releases/tag/20261126b): pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99 for Linux x86-64, the builds that made the numbers of these pages, except pbhifiasm: its numbers are from a newer build with the same contigs ([Method](docs/method.md#versions)). pbcall is experimental and not part of it. glibc 2.17 or newer; pbdv on a GPU needs an NVIDIA driver. What changed between releases: [CHANGELOG](CHANGELOG.md).
 
 ```bash
 curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261126b/pblab-20261126b-linux-x86_64.tar.xz
