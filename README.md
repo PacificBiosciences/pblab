@@ -1,15 +1,4 @@
-# pblab: PacBio HiFi analysis tools
-
-```text
-  .-----------------.         _     _       _
-  | o o o o o o o o |   _ __ | |__ | | __ _| |__
-  | o o o * o o o o |  | '_ \| '_ \| |/ _` | '_ \
-  | o o o o o o * o |  | |_) | |_) | | (_| | |_) |
-  | o * o o o o o o |  | .__/|_.__/|_|\__,_|_.__/
-  '-----------------'  |_|
-     |                   Minutes, not hours.
-     '--> HiFi => assemble => align => call => score
-```
+<img src="docs/img/pblab-header.png" alt="pblab: PacBio HiFi analysis tools. Minutes, not hours." width="100%">
 
 Fast tools for PacBio HiFi data, built to work together:
 
