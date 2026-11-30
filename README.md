@@ -19,7 +19,7 @@ Fast tools for PacBio HiFi data, built to work together:
 - **pbhappy** and **pbtruvari** score calls against truth sets
 - **pbcall** calls SNVs, indels and SVs (preview metrics, not part of the release)
 
-[Download](#downloads) release 20261130.
+[Download](#downloads) release 20261130b.
 
 The human numbers are for HG002: PacBio Revio, SPRQ-Nx chemistry, public data, 60 and 90 Gb of HiFi reads, GRCh38.
 [Accuracy](docs/accuracy.md) adds HG003, the father of HG002. [pbalign](docs/pbalign.md#other-genomes) adds seven more
@@ -101,17 +101,17 @@ More truths, HG003 and all metrics: [Accuracy](docs/accuracy.md).
 
 | Variants | A: pbcall | B: assembly + lift + pbcall | C: pbdv |
 | -------- | --------- | --------------------------- | ------- |
-| SNP      | 99.739%   | **99.859%**                 | 99.615% |
-| INDEL    | 98.262%   | **98.411%**                 | 95.550% |
+| SNP      | 99.738%   | **99.858%**                 | 99.616% |
+| INDEL    | 98.261%   | **98.411%**                 | 95.550% |
 | SV       | 99.21%    | **99.59%**                  | –       |
 
 **90 Gb**
 
 | Variants | A: pbcall | B: assembly + lift + pbcall | C: pbdv |
 | -------- | --------- | --------------------------- | ------- |
-| SNP      | 99.816%   | **99.922%**                 | 99.717% |
-| INDEL    | 99.006%   | **99.131%**                 | 97.582% |
-| SV       | 99.40%    | **99.72%**                  | –       |
+| SNP      | 99.816%   | **99.921%**                 | 99.717% |
+| INDEL    | 99.006%   | **99.130%**                 | 97.582% |
+| SV       | 99.40%    | **99.71%**                  | –       |
 
 ## More
 
@@ -119,32 +119,33 @@ More truths, HG003 and all metrics: [Accuracy](docs/accuracy.md).
 - [Accuracy](docs/accuracy.md): all small-variant and SV results
 - [Reproduce](docs/reproduce.md): every file, version and command, and the checksums to compare with
 - [Method](docs/method.md): hardware, instances, runs
-- [Downloads](#downloads): release 20261130
+- [Downloads](#downloads): release 20261130b
 
 ## Downloads
 
-Release [20261130](https://github.com/PacificBiosciences/pblab/releases/tag/20261130) for Linux x86-64: pbalign,
+Release [20261130b](https://github.com/PacificBiosciences/pblab/releases/tag/20261130b) for Linux x86-64: pbalign,
 pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99. These are the builds that made the numbers on these pages
 ([Method](docs/method.md#versions)). pbcall (preview metrics) is not part of it.
 
 It needs glibc 2.17 or newer; pbdv on a GPU also needs an NVIDIA driver. What changed: [CHANGELOG](CHANGELOG.md).
 
 ```bash
-curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261130/pblab-20261130-linux-x86_64.tar.xz
-echo "771286fa8d7d596b20ec743f377e9fc886222fe7cc0e23deb61b4dd633840e26  pblab-20261130-linux-x86_64.tar.xz" | sha256sum -c
-tar -xJf pblab-20261130-linux-x86_64.tar.xz
-export PATH=$PWD/pblab-20261130-linux-x86_64/bin:$PATH
+curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261130b/pblab-20261130b-linux-x86_64.tar.xz
+echo "8c7a4fb805e42c50508574984547e3bdc5b85632cd62f137b7816f1b484621a4  pblab-20261130b-linux-x86_64.tar.xz" | sha256sum -c
+tar -xJf pblab-20261130b-linux-x86_64.tar.xz
+export PATH=$PWD/pblab-20261130b-linux-x86_64/bin:$PATH
 pbalign --version
 ```
 
 | File                                  | SHA-256                                                            |
 | ------------------------------------- | ------------------------------------------------------------------ |
-| `pblab-20261130-linux-x86_64.tar.xz`  | `771286fa8d7d596b20ec743f377e9fc886222fe7cc0e23deb61b4dd633840e26` |
+| `pblab-20261130b-linux-x86_64.tar.xz` | `8c7a4fb805e42c50508574984547e3bdc5b85632cd62f137b7816f1b484621a4` |
 
 Inside: `bin/`, `SHA256SUMS` of the binaries and `README.md` with the commits.
 
 Earlier releases, with older builds than those of these pages:
 
+- [20261130](https://github.com/PacificBiosciences/pblab/releases/tag/20261130)
 - [20261126b](https://github.com/PacificBiosciences/pblab/releases/tag/20261126b)
 - [20261021](https://github.com/PacificBiosciences/pblab/releases/tag/20261021): pbweave, pbdv, pbhappy, pbtruvari,
   pbsamoa; BSD-3-Clause-Clear

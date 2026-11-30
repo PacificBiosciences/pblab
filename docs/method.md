@@ -48,11 +48,11 @@ pbcall with the assembly) ran on one instance, one after the other.
 
 ## Versions
 
-Measured 2026-11-25 to 2026-11-30. Release [20261130](../README.md#downloads) ships these builds:
+Measured 2026-11-25 to 2026-11-30. Release [20261130b](../README.md#downloads) ships these builds:
 
 | Tool      | Commit  | Note                                                                                                               |
 | --------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| pbalign   | beab3d9 | the other genomes, Cheapest and the BAMs of pbcall and pbdv ran ed11c12, the version before, with the same records |
+| pbalign   | 901aa3c | the times are of beab3d9 and ed11c12 (the same speed; 901aa3c breaks ties between equal alignments)                |
 | pbhifiasm | 0de7573 | the CPU build                                                                                                      |
 | pbdv      | 24d4f71 | Fastest ran eb4c1ca and Cheapest 524b26f, with the same VCF (the later commits change the help and small hosts)    |
 | pbhappy   | 5ea929c |                                                                                                                    |

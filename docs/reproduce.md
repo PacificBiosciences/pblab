@@ -42,7 +42,7 @@ tabix -p bed GRCh38_HG2-T2TQ100-V1.1_smvar.benchmark.bed.gz
 
 | Tool                                                  | Version           | Where                                                                                                                                                                                                                                                  |
 | ----------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.3.99           | release [20261130](https://github.com/PacificBiosciences/pblab/releases/tag/20261130): `pblab-20261130-linux-x86_64.tar.xz`, sha256 `771286fa8d7d596b20ec743f377e9fc886222fe7cc0e23deb61b4dd633840e26`; the commits in [Method](method.md#versions) |
+| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.3.99           | release [20261130b](https://github.com/PacificBiosciences/pblab/releases/tag/20261130b): `pblab-20261130b-linux-x86_64.tar.xz`, sha256 `8c7a4fb805e42c50508574984547e3bdc5b85632cd62f137b7816f1b484621a4`; the commits in [Method](method.md#versions) |
 | pbcall                                                | 26.3.99 (343a246) | preview metrics, not part of the release; with its panel `pbcall.panel`                                                                                                                                                                                |
 | bcftools                                              | 1.23              | for the scoring steps (`--write-index` needs 1.18 or newer)                                                                                                                                                                                            |
 | bedtools                                              | any recent        | for the A-or-B-only check                                                                                                                                                                                                                              |
@@ -176,10 +176,10 @@ aardvark compare --preset small -r $REF -t HG003_GRCh38_1_22_v4.2.1_benchmark.vc
 | -------------------------------------- | ---------------------------------- | ---------------------------------- |
 | HG002 read set records (command below) | `13cbe0e62e5d3ad87b59121241bf666b` | `0f5f2c935447606145df3158027961fc` |
 | HG003 read set records                 | `55805c5ebc7507ccf3e64df9a5cab75e` | `0e61c87330a4534748f159318007f3c8` |
-| HG002 aligned BAM records, sorted      | `30f42b8128c5aff6b94cacc572fab4d8` | `ca5d4a33eb1f3d8c5f4dc69b87217162` |
-| HG002 pbcall VCF records (A)           | `c76c60bab1ef4d28bab1ceec9b1b8eb0` | `8d5be80e755dcf63d53115d46a068761` |
-| HG002 pbcall VCF records (B)           | `b75ddb6295bf901fe9d5f09ac7a08a37` | `ca7192202000ccb29931479a78dd1dff` |
-| HG002 pbdv VCF records (RTX PRO 6000)  | `1657c2b71ec0547e68920cafa9ad04eb` | `59fe396836730caab29e68e70027b265` |
+| HG002 aligned BAM records, sorted      | `ba1780e7c4dba2fe197df7fa1fbdf541` | `accdc027a53fd6584668a59a3a7d7dcb` |
+| HG002 pbcall VCF records (A)           | `62b8e9759dd932413f4afcc8b5765aae` | `baf25a0a8428420c41232c3a29544f8f` |
+| HG002 pbcall VCF records (B)           | `daebda33e9d91a659a74b215b3e75223` | `4ff2011023adbf5e9e0c2d4af9ca3d8a` |
+| HG002 pbdv VCF records (RTX PRO 6000)  | `630dd0ea119aee9c434cb63f3204df76` | `f86c78480f516dde68464f97bc8ed202` |
 | HG002 contigs `hap1.fa` md5            | `5299cd3bef1c3f4e37c1e74d2189ce47` | `48e12f68ea5e32658237bec2fe16fce9` |
 | HG002 contigs `hap2.fa` md5            | `31f1908aa8ec9d1a8c4a1f9adf2a91cd` | `8e5e07ee54eff4952fc0ac7cc27bff88` |
 

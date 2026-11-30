@@ -18,10 +18,10 @@ One AMD EPYC 9755 CPU (128 cores + SMT), `-j 256`. With `--device gpu`, also one
 
 | Reads | Device | pbcall time  | Peak memory | Records   |
 | ----- | ------ | ------------ | ----------- | --------- |
-| 60 Gb | GPU    | **1:22 min** | 52 GiB      | 6,458,084 |
-| 60 Gb | CPU    | **1:54 min** | 49 GiB      | 6,458,084 |
-| 90 Gb | GPU    | **1:22 min** | 69 GiB      | 6,601,486 |
-| 90 Gb | CPU    | **2:15 min** | 61 GiB      | 6,601,486 |
+| 60 Gb | GPU    | **1:22 min** | 52 GiB      | 6,450,104 |
+| 60 Gb | CPU    | **1:54 min** | 49 GiB      | 6,450,104 |
+| 90 Gb | GPU    | **1:22 min** | 69 GiB      | 6,618,965 |
+| 90 Gb | CPU    | **2:15 min** | 61 GiB      | 6,618,965 |
 
 ## Cheapest
 
@@ -41,10 +41,10 @@ the BAM, reference, pbcall and panel from S3, the pbcall run and the upload of t
 GPU and CPU, 256 and 64 threads: all give the same records. Only the header lines with the command line and the panel
 path differ. Records md5 (`zcat hg002.vcf.gz | grep -v '^#' | md5sum`):
 
-- 60 Gb: `f56b567dac3ba9105437a408d75b47e5`
-- 90 Gb: `05a6b4c7ce5f3ff0ed8dcfd28447829d`
+- 60 Gb: `62b8e9759dd932413f4afcc8b5765aae`
+- 90 Gb: `baf25a0a8428420c41232c3a29544f8f`
 
-- Phasing (60 Gb): 2,978,849 of the 3,004,872 heterozygous PASS records are phased
+- Phasing (60 Gb): 2,978,665 of the 3,004,737 heterozygous PASS records are phased
   (`bcftools view -H -f PASS -g het hg002.vcf.gz`, a `|` in GT).
 - Accuracy: [Accuracy](accuracy.md) (workflows A and B).
 
@@ -61,10 +61,10 @@ It then uses its model for calls with an assembly.
 
 | Reads | Device | pbcall time  | Peak memory | Records   |
 | ----- | ------ | ------------ | ----------- | --------- |
-| 60 Gb | GPU    | **1:27 min** | 62 GiB      | 6,503,578 |
-| 60 Gb | CPU    | **2:02 min** | 59 GiB      | 6,503,578 |
-| 90 Gb | GPU    | **1:33 min** | 80 GiB      | 6,647,114 |
-| 90 Gb | CPU    | **2:25 min** | 70 GiB      | 6,647,114 |
+| 60 Gb | GPU    | **1:27 min** | 62 GiB      | 6,487,466 |
+| 60 Gb | CPU    | **2:02 min** | 59 GiB      | 6,487,466 |
+| 90 Gb | GPU    | **1:33 min** | 80 GiB      | 6,658,956 |
+| 90 Gb | CPU    | **2:25 min** | 70 GiB      | 6,658,956 |
 
 ### Cheapest
 
@@ -80,10 +80,10 @@ after the assembly ran on one instance, one step after the other. Compute cost i
 | pbcall with `--asm-bam` | 6:10 min (**$0.089**), 35 GiB | 6:50 min (**$0.099**), 46 GiB  |
 | **Whole instance**      | **12:43 min ($0.184)**        | **17:09 min ($0.247)**         |
 
-The records are the same on the GPU and the CPU (Fastest) and in the cloud with 64 threads:
+The records are the same on the GPU and the CPU, with 256 and 64 threads:
 
-- 60 Gb: `9e02506cfc549a5f897143823e5ba9f7`
-- 90 Gb: `2b5de83cda8600bc85b8e2ad7a0708ff`
+- 60 Gb: `daebda33e9d91a659a74b215b3e75223`
+- 90 Gb: `4ff2011023adbf5e9e0c2d4af9ca3d8a`
 
 ```bash
 pbcall call -j 64 --haploid-xy --panel pbcall.panel --asm-bam hap1.bam,hap2.bam \

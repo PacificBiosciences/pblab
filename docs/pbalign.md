@@ -67,7 +67,7 @@ Commands for this data set: [Reproduce](reproduce.md).
 Seven more species, from a 0.5 Gb insect genome to the 94 Gb mistletoe genome, two of them hexaploid plants, and a human
 tumor/normal pair.
 
-- Unsorted BAM, default options, pbalign ed11c12 (the version before beab3d9).
+- Unsorted BAM, default options, pbalign ed11c12 (an earlier version with the same speed).
 - The colo829 index is the GRCh38 index above.
 - One AMD EPYC 9755 CPU (128 cores + SMT), `-j 256`. One warmup run per data set, then one timed run
   ([Method](method.md)).
@@ -106,7 +106,7 @@ pbalign align -j 256 ref.pai reads.fofn aligned.bam  # reads.fofn: the BAM or FA
 ## Human genome
 
 The [pbhifiasm](pbhifiasm.md) contigs of the same HG002 read sets, one FASTA per haplotype, aligned to GRCh38 with
-`--preset CONTIG`. pbalign beab3d9.
+`--preset CONTIG`. pbalign 901aa3c.
 
 | Read set | Haplotype | Contigs | Length  | N50     |
 | -------- | --------- | ------- | ------- | ------- |
@@ -169,7 +169,7 @@ pbalign align -j 256 --preset CONTIG --sort GRCh38.contig.pai hap1.fa hap1.bam  
 
 # Lift
 
-The reads aligned to GRCh38 and to the sample's own contigs (hap1 + hap2) in one pass. pbalign beab3d9.
+The reads aligned to GRCh38 and to the sample's own contigs (hap1 + hap2) in one pass. pbalign 901aa3c.
 
 - A read that the guards allow takes its place on the reference through its contig.
 - The other reads keep their GRCh38 record. Every read is in the output.
@@ -179,8 +179,8 @@ The reads aligned to GRCh38 and to the sample's own contigs (hap1 + hap2) in one
 
 | Reads | Lifted                 | Not on the contigs | Outside the callable regions | Implausible | Without a reference record | Moved between chrX and chrY |
 | ----- | ---------------------- | ------------------ | ---------------------------- | ----------- | -------------------------- | --------------------------- |
-| 60 Gb | 3,272,551 of 3,695,102 | 124,199            | 289,825                      | 8,524       | 3                          | 0                           |
-| 90 Gb | 4,962,510 of 5,542,653 | 242,536            | 324,726                      | 12,878      | 3                          | 0                           |
+| 60 Gb | 3,272,570 of 3,695,102 | 124,212            | 289,792                      | 8,526       | 2                          | 0                           |
+| 90 Gb | 4,962,516 of 5,542,653 | 242,051            | 325,170                      | 12,913      | 3                          | 0                           |
 
 ### Fastest
 
@@ -210,6 +210,6 @@ pbalign index -j 256 contigs.fa contigs.pai
 pbalign align -j 256 --sort --assembly-index contigs.pai --assembly-bam hap1.bam,hap2.bam GRCh38.pai reads.bam lifted.bam
 ```
 
-Download: release [20261130](../README.md#downloads).
+Download: release [20261130b](../README.md#downloads).
 
 [Back to the overview](../README.md)

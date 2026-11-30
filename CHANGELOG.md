@@ -2,6 +2,11 @@
 
 The important changes of each pblab release, newest first. The commits of each build: [Method](docs/method.md#versions).
 
+## 20261130b (2026-11-30)
+
+- pbalign breaks ties between equal alignments with a per-read hash (new option `--seed`, as in minimap2). Reads in
+  identical copies now spread over the copies. The speed is the same; the accuracy changes only in the last digit.
+
 ## 20261130 (2026-11-30)
 
 - pbhifiasm assembles about 1.5x faster, with the same contigs.
