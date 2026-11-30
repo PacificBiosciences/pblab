@@ -51,9 +51,9 @@ tabix -p bed GRCh38_HG2-T2TQ100-V1.1_smvar.benchmark.bed.gz
 
 ## 4. Read sets
 
-pbsamoa keeps random ZMWs until their bases reach the target. Without `--seed`, it derives the seed from the
-header of the input (as samtools 1.24 and later), so the same file always gives the same reads: seed 2664284907
-for this BAM. The `.pbi` must be next to the BAM.
+pbsamoa keeps random ZMWs until their bases reach the target. Without `--seed`, it derives the seed from the header of
+the input, as samtools 1.24 and later do. So the same file always gives the same reads; for this BAM the seed is
+2664284907. The `.pbi` must be next to the BAM.
 
 ```bash
 for y in 60G 90G; do
@@ -109,8 +109,11 @@ pbcall call -j 256 --haploid-xy --panel pbcall.panel --asm-bam hap1.bam,hap2.bam
 pbdv run --device gpu --gpu-id 0 -j 128 --ref $REF --output-vcf small.vcf --output-gvcf small.g.vcf aligned.bam
 ```
 
-Threads as in [Method](method.md). Cheapest: one thread per vCPU (`-j 64` on m7a.16xlarge, `-j 8` for pbdv on the
-L4), pbalign with `--max-memory 64G` for the contigs and the lift, pbcall with `--device cpu`. Score B's VCF as A's.
+Threads as in [Method](method.md). Score B's VCF as A's. For Cheapest:
+
+- one thread per vCPU: `-j 64` on m7a.16xlarge, `-j 16` for pbdv on g6.4xlarge (L4);
+- pbalign with `--max-memory 64G` for the contigs and the lift;
+- pbcall with `--device cpu`.
 
 ## 6. Scoring
 
