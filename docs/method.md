@@ -4,8 +4,8 @@
 
 - AMD EPYC 9755 server: 2 NUMA nodes of 128 cores each, SMT, local NVMe, NVIDIA RTX PRO 6000 Blackwell Server
   Edition GPUs.
-- AWS EC2, us-east-1: m7a.16xlarge (AMD EPYC 9R14, 64 cores, 256 GiB) for the CPU steps, g6.2xlarge (AMD EPYC 7R13,
-  8 vCPU, 32 GiB, 1 NVIDIA L4) for pbdv.
+- AWS EC2, us-east-1: m7a.16xlarge (AMD EPYC 9R14, 64 cores, 256 GiB) for the CPU steps, g6.4xlarge (AMD EPYC 7R13,
+  16 vCPU, 64 GiB, 1 NVIDIA L4) for pbdv.
 
 ## Setups
 
@@ -15,7 +15,7 @@
   memory before the runs.
 - **Cheapest** (the README and the tool pages): real EC2 spot instances. The instance starts, fetches its inputs and
   the tool from S3 (AWS CLI with its CRT transfer client), runs the tool with one thread per vCPU, uploads the output
-  to S3 and shuts down; inputs, outputs and scratch in memory (m7a.16xlarge) or on local disk (g6.2xlarge). pbalign,
+  to S3 and shuts down; inputs, outputs and scratch in memory (m7a.16xlarge) or on local disk (g6.4xlarge). pbalign,
   pbhifiasm, pbcall and pbdv each ran on their own instances; the steps of the assembly route after the assembly
   (contigs on GRCh38, the lift, pbcall with the assembly) ran on one instance, one after the other.
 

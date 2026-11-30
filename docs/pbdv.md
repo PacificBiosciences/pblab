@@ -16,17 +16,17 @@ One AMD EPYC 9755 CPU, 128 cores + SMT, one RTX PRO 6000, `-j 128`.
 
 ## Cheapest
 
-AWS EC2 g6.2xlarge spot instance (8 vCPU, 32 GiB, 1 NVIDIA L4, `-j 8`), 2026-11-25, at the spot price of that day:
-60 Gb in us-east-1a ($0.8141/h), 90 Gb in us-east-1c ($0.8184/h).
+AWS EC2 g6.4xlarge spot instance (16 vCPU, 64 GiB, 1 NVIDIA L4, `-j 16`), 2026-11-30, at the spot price of that day:
+60 Gb in us-east-1d ($0.9926/h), 90 Gb in us-east-1f ($1.0430/h).
 Compute cost: the pbdv run itself at the spot price of the instance.
 
 | Reads | pbdv time    | Compute cost | Peak memory |
 | ----- | ------------ | ------------ | ----------- |
-| 60 Gb | **5:42 min** | **$0.077**   | 25 GiB      |
-| 90 Gb | **7:00 min** | **$0.096**   | 23 GiB      |
+| 60 Gb | **3:39 min** | **$0.060**   | 35 GiB      |
+| 90 Gb | **4:27 min** | **$0.077**   | 42 GiB      |
 
 The whole instance, from launch to shutdown (start, fetch from S3, pbdv, upload of the VCF and gVCF to S3):
-60 Gb 9:38 min ($0.131), 90 Gb 11:43 min ($0.160). The 8 vCPU were 90% busy during pbdv.
+60 Gb 5:33 min ($0.092), 90 Gb 6:37 min ($0.115). The 16 vCPU were 82-85% busy during pbdv.
 
 - Accuracy: [Accuracy](accuracy.md) (workflow C, the VCF of Fastest).
 - GPU models can differ in the last bits of floating point, so the VCF of an L4 is not byte-identical to the VCF of an RTX PRO 6000.

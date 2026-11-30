@@ -31,7 +31,7 @@ Time per genome on one AMD EPYC 9755 CPU, 128 cores + SMT (256 vCPU); pbcall and
 
 ## Cheapest
 
-A genome in the cloud: reads to sorted BAM, then the variants, one step after the other on AWS EC2 spot instances, us-east-1, 2026-11-25 (pbhifiasm: 2026-11-30). Compute cost: the run of the tool itself at the spot price of the day; the whole instance (start, fetch from S3, upload to S3) is on the tool pages. The last three rows are the assembly route (workflow B of [Accuracy](docs/accuracy.md)): the assembly from the reads, its contigs on GRCh38 and the lift of the reads (one pbalign step, with the contig index), then pbcall with the lifted reads and the contigs; it needs no separate alignment. The steps after the assembly ran on one instance.
+A genome in the cloud: reads to sorted BAM, then the variants, one step after the other on AWS EC2 spot instances, us-east-1, 2026-11-25 (pbhifiasm and pbdv: 2026-11-30). Compute cost: the run of the tool itself at the spot price of the day; the whole instance (start, fetch from S3, upload to S3) is on the tool pages. The last three rows are the assembly route (workflow B of [Accuracy](docs/accuracy.md)): the assembly from the reads, its contigs on GRCh38 and the lift of the reads (one pbalign step, with the contig index), then pbcall with the lifted reads and the contigs; it needs no separate alignment. The steps after the assembly ran on one instance.
 
 **60 Gb**
 
@@ -39,7 +39,7 @@ A genome in the cloud: reads to sorted BAM, then the variants, one step after th
 | ----------------------------------- | --------- | ----------------- | -------- | ------------ |
 | Align + sort                        | pbalign   | m7a.16xlarge      | 59 s     | $0.015       |
 | SNVs, indels, SVs                   | pbcall    | m7a.16xlarge      | 3:19 min | $0.042       |
-| Small variants                      | pbdv      | g6.2xlarge (1 L4) | 5:42 min | $0.077       |
+| Small variants                      | pbdv      | g6.4xlarge (1 L4) | 3:39 min | $0.060       |
 | Assembly                            | pbhifiasm | m7a.16xlarge      | 3:56 min | $0.057       |
 | Contigs on GRCh38 + lift            | pbalign   | m7a.16xlarge      | 5:29 min | $0.085       |
 | SNVs, indels, SVs with the assembly | pbcall    | m7a.16xlarge      | 3:39 min | $0.057       |
@@ -50,7 +50,7 @@ A genome in the cloud: reads to sorted BAM, then the variants, one step after th
 | ----------------------------------- | --------- | ----------------- | --------- | ------------ |
 | Align + sort                        | pbalign   | m7a.16xlarge      | 1:28 min  | $0.023       |
 | SNVs, indels, SVs                   | pbcall    | m7a.16xlarge      | 4:49 min  | $0.061       |
-| Small variants                      | pbdv      | g6.2xlarge (1 L4) | 7:00 min  | $0.096       |
+| Small variants                      | pbdv      | g6.4xlarge (1 L4) | 4:27 min  | $0.077       |
 | Assembly                            | pbhifiasm | m7a.16xlarge      | 7:54 min  | $0.114       |
 | Contigs on GRCh38 + lift            | pbalign   | m7a.16xlarge      | 9:25 min  | $0.118       |
 | SNVs, indels, SVs with the assembly | pbcall    | m7a.16xlarge      | 5:12 min  | $0.065       |
@@ -62,7 +62,7 @@ A genome in the cloud: reads to sorted BAM, then the variants, one step after th
 | -------------------------------------- | --------------------- | --------------------- |
 | A: pbalign → pbcall                    | 4:18 min, **$0.057**  | 6:17 min, **$0.084**  |
 | B: pbhifiasm → contigs + lift → pbcall | 13:04 min, **$0.199** | 22:31 min, **$0.297** |
-| C: pbalign → pbdv                      | 6:41 min, **$0.092**  | 8:28 min, **$0.119**  |
+| C: pbalign → pbdv                      | 4:38 min, **$0.075**  | 5:55 min, **$0.100**  |
 
 [Method](docs/method.md).
 
