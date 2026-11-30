@@ -144,15 +144,15 @@ Same setup as Fastest above.
 
 ### Cheapest
 
-AWS EC2 m7a.16xlarge spot instance (64 cores, 256 GiB, `-j 64`, `--max-memory 64G`), sorted BAM, us-east-1d (60 Gb) and
-us-east-1c (90 Gb), 2026-11-25, at the spot price of that day ($0.9335/h, $0.7546/h): the instance of the assembly
+AWS EC2 m7a.16xlarge spot instance (64 cores, 256 GiB, `-j 64`, `--max-memory 64G`), sorted BAM, us-east-1c, 2026-11-30, at the
+spot price of that day ($0.8653/h): the instance of the assembly
 route, which then runs the lift and [pbcall](pbcall.md#with-the-assembly-and-the-lift). Compute cost in bold; peak
 memory after the comma.
 
 | Step | 60 Gb                         | 90 Gb                          |
 | ---- | ----------------------------- | ------------------------------ |
-| hap1 | 1:11 min (**$0.018**), 66 GiB | 3:36 min (**$0.045**), 119 GiB |
-| hap2 | 1:39 min (**$0.026**), 69 GiB | 1:58 min (**$0.025**), 113 GiB |
+| hap1 | 1:15 min (**$0.018**), 64 GiB | 3:40 min (**$0.053**), 113 GiB |
+| hap2 | 1:41 min (**$0.024**), 67 GiB | 1:58 min (**$0.029**), 113 GiB |
 
 ```bash
 pbalign index -j 256 --preset CONTIG human_GRCh38_no_alt_analysis_set.fasta GRCh38.contig.pai  # once
@@ -189,8 +189,8 @@ The same instances as the contigs above, one step after the other. Compute cost 
 
 | Step                   | 60 Gb                         | 90 Gb                         |
 | ---------------------- | ----------------------------- | ----------------------------- |
-| Index of hap1 + hap2   | 11 s (**$0.003**), 20 GiB     | 13 s (**$0.003**), 20 GiB     |
-| Lift, sorted BAM + BAI | 2:28 min (**$0.038**), 61 GiB | 3:38 min (**$0.046**), 64 GiB |
+| Index of hap1 + hap2   | 12 s (**$0.003**), 21 GiB     | 14 s (**$0.003**), 22 GiB     |
+| Lift, sorted BAM + BAI | 2:35 min (**$0.037**), 61 GiB | 3:33 min (**$0.051**), 65 GiB |
 
 The whole instance, with pbcall after the lift: [pbcall](pbcall.md#with-the-assembly-and-the-lift).
 

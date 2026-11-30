@@ -9,6 +9,7 @@ The important changes of each pblab release, newest first. The commits of each b
 - pbhappy scores now match hap.py v0.3.15 with RTG Tools 3.13.
 - pbsamoa writes CRAM 3.1 by default (smaller files).
 - pbtruvari can limit the time of each mafft region (new option).
+- pbcall preview metrics: fewer indel errors, at about 1.5x the run time.
 
 ## 20261126b (2026-11-26)
 
