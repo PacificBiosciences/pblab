@@ -11,7 +11,7 @@
      '--> HiFi => assemble => align => call => score
 ```
 
-Fast tools for HiFi data analysis, tuned to work together: pbalign aligns, pbhifiasm assembles, pbdv calls small variants, pbhappy and pbtruvari score calls against truth sets; pbcall (experimental, not part of release 20261126b) calls SNVs, indels and SVs. [Download](#downloads) release 20261126b. The human numbers are for HG002 (PacBio Revio, SPRQ-Nx chemistry, public), 60 and 90 Gb of HiFi reads, GRCh38; [Accuracy](docs/accuracy.md) adds HG003 as the held-out genome, and [pbalign](docs/pbalign.md#other-genomes) seven more species.
+Fast tools for HiFi data analysis, tuned to work together: pbalign aligns, pbhifiasm assembles, pbdv calls small variants, pbhappy and pbtruvari score calls against truth sets; pbcall (preview metrics, not part of release 20261126b) calls SNVs, indels and SVs. [Download](#downloads) release 20261126b. The human numbers are for HG002 (PacBio Revio, SPRQ-Nx chemistry, public), 60 and 90 Gb of HiFi reads, GRCh38; [Accuracy](docs/accuracy.md) adds HG003, the father of HG002, and [pbalign](docs/pbalign.md#other-genomes) seven more species.
 
 pbhifiasm, pbdv, pbhappy and pbtruvari reimplement hifiasm, DeepVariant, hap.py (with RTG Tools vcfeval) and truvari. pblab is not affiliated with or endorsed by Google, Illumina, Real Time Genomics or the authors of these tools; their names describe what is reimplemented.
 
@@ -76,17 +76,17 @@ precision, FN and FP: [Accuracy](docs/accuracy.md).
 
 | Variants | A: pbcall | B: assembly + lift + pbcall | C: pbdv |
 | -------- | --------- | --------------------------- | ------- |
-| SNP      | 99.720%   | **99.835%**                 | 99.615% |
-| INDEL    | 97.807%   | **97.964%**                 | 95.548% |
-| SV       | 99.25%    | **99.57%**                  | –       |
+| SNP      | 99.739%   | **99.859%**                 | 99.615% |
+| INDEL    | 98.262%   | **98.411%**                 | 95.550% |
+| SV       | 99.21%    | **99.59%**                  | –       |
 
 **90 Gb**
 
 | Variants | A: pbcall | B: assembly + lift + pbcall | C: pbdv |
 | -------- | --------- | --------------------------- | ------- |
-| SNP      | 99.797%   | **99.900%**                 | 99.717% |
-| INDEL    | 98.744%   | **98.864%**                 | 97.580% |
-| SV       | 99.48%    | **99.70%**                  | –       |
+| SNP      | 99.816%   | **99.922%**                 | 99.717% |
+| INDEL    | 99.006%   | **99.131%**                 | 97.582% |
+| SV       | 99.40%    | **99.72%**                  | –       |
 
 ## More
 
