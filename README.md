@@ -5,8 +5,9 @@
 > experiments in fast HiFi analysis. They are tested on public data, and they still change from release to release.
 > They are not supported PacBio products.
 >
-> Send questions, bug reports and results to [armin@pacb.com](mailto:armin@pacb.com). PacBio Technical Support and
-> other PacBio staff cannot help with pblab, so please do not contact them about it.
+> For questions, bug reports and results, open an [issue](https://github.com/PacificBiosciences/pblab/issues) in this
+> repository or write to [armin@pacb.com](mailto:armin@pacb.com). PacBio Technical Support and other PacBio staff
+> cannot help with pblab, so please do not contact them about it.
 
 Fast tools for PacBio HiFi data, built to work together:
 
