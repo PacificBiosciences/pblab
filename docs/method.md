@@ -9,15 +9,27 @@
 
 ## Setups
 
-- **Fastest** (the README and the tool pages): one AMD EPYC 9755 CPU of the server (one NUMA node), 128 cores + SMT
-  (256 vCPU), no memory limit; one run per CPU at a time. Threads: `-j 256` for pbalign, pbhifiasm and pbcall,
-  `-j 128` for pbdv (with one RTX PRO 6000), `--threads 256` for pbhappy, 64 for pbtruvari. The inputs were read into
-  memory before the runs.
-- **Cheapest** (the README and the tool pages): real EC2 spot instances. The instance starts, fetches its inputs and
-  the tool from S3 (AWS CLI with its CRT transfer client), runs the tool with one thread per vCPU, uploads the output
-  to S3 and shuts down; inputs, outputs and scratch in memory (m7a.16xlarge) or on local disk (g6.4xlarge). pbalign,
-  pbhifiasm, pbcall and pbdv each ran on their own instances; the steps of the assembly route after the assembly
-  (contigs on GRCh38, the lift, pbcall with the assembly) ran on one instance, one after the other.
+### Fastest
+
+One AMD EPYC 9755 CPU of the server (one NUMA node, 128 cores + SMT, 256 vCPU), no memory limit, one run per CPU at a
+time. The inputs were read into memory before the runs. Threads:
+
+- `-j 256` for pbalign, pbhifiasm and pbcall
+- `-j 128` for pbdv, with one RTX PRO 6000
+- `--threads 256` for pbhappy, 64 for pbtruvari
+
+### Cheapest
+
+Real EC2 spot instances. Each instance:
+
+1. starts;
+2. fetches its inputs and the tool from S3 (AWS CLI with its CRT transfer client);
+3. runs the tool with one thread per vCPU;
+4. uploads the output to S3 and shuts down.
+
+Inputs, outputs and scratch are in memory (m7a.16xlarge) or on local disk (g6.4xlarge). pbalign, pbhifiasm, pbcall and
+pbdv each ran on their own instances. The steps of the assembly route after the assembly (contigs on GRCh38, the lift,
+pbcall with the assembly) ran on one instance, one after the other.
 
 ## Runs
 
@@ -27,12 +39,12 @@
   each, after the inputs were read into memory.
 - Cheapest: each instance starts cold. pbalign: the mean of 3 instances per data set; pbhifiasm: the mean of
   2 instances per data set; pbcall, pbdv and the assembly route: one instance per data set.
-- Time is the wall clock of the tool's command; peak memory is max RSS. The tool pages also give the whole instance
-  of Cheapest, from launch to shutdown.
-- Compute cost = the time of the tool's run x the spot price per hour of the instance on the day of the run
-  (us-east-1), from the exact seconds; the tables round the time to whole seconds.
-- Accuracy: workflow C is the pbdv VCF of the Fastest run (RTX PRO 6000). The L4 VCF of Cheapest differs from it in
-  the last bits of floating point; its scores differ by at most 9 variants (pbhappy, aardvark GT).
+- Time is the wall clock of the tool's command. Peak memory is max RSS.
+- Compute cost = the time of the tool's run × the spot price per hour of the instance on that day (us-east-1). It uses
+  the exact seconds; the tables round the time to whole seconds. The tool pages also give the whole instance, from
+  launch to shutdown.
+- Accuracy: workflow C is the pbdv VCF of the Fastest run (RTX PRO 6000). The L4 VCF of Cheapest differs from it in the
+  last bits of floating point. Its scores differ by at most 9 variants (pbhappy, aardvark GT).
 
 ## Versions
 

@@ -1,7 +1,10 @@
 # pbhifiasm
 
-HiFi assembler: a reimplementation of hifiasm, tuned for speed. Reads HiFi BAM, FASTA or FASTQ; writes the contigs of
-each haplotype as GFA (as hifiasm: `<prefix>.bp.hap1.p_ctg.gfa`, `<prefix>.bp.hap2.p_ctg.gfa`).
+HiFi assembler: a reimplementation of hifiasm, tuned for speed.
+
+- In: HiFi reads as BAM, FASTA or FASTQ.
+- Out: the contigs of each haplotype as GFA, named as hifiasm names them: `<prefix>.bp.hap1.p_ctg.gfa` and
+  `<prefix>.bp.hap2.p_ctg.gfa`.
 
 ## Human genome
 
@@ -9,7 +12,7 @@ HG002 ([public PacBio Revio data, SPRQ-Nx chemistry](reproduce.md#1-data)): [60 
 
 ### Fastest
 
-One AMD EPYC 9755 CPU, 128 cores + SMT, `-j 256`; one warmup run per data set, then one run
+One AMD EPYC 9755 CPU (128 cores + SMT), `-j 256`. One warmup run per data set, then one timed run
 ([Method](method.md)).
 
 | Reads | Time         | CPU time | Peak memory |
@@ -28,17 +31,17 @@ The contigs (the warmup run gave the same):
 
 ### Cheapest
 
-AWS EC2 m7a.16xlarge spot instances (64 cores, 256 GiB, `-j 64`), us-east-1c, 2026-11-30, at the spot price of
-that day ($0.8653/h); the mean of 2 instances per data set. Compute cost: the pbhifiasm run itself at the spot price
-of the instance. The contigs are the same as those of Fastest above (the same md5s).
+AWS EC2 m7a.16xlarge spot instances (64 cores, 256 GiB, `-j 64`), us-east-1c, 2026-11-30. The mean of 2 instances per
+data set. Compute cost: the pbhifiasm run at the spot price of that day ($0.8653/h). The contigs are the same as those of
+Fastest above (same md5s).
 
 | Reads | pbhifiasm time | Compute cost | Peak memory |
 | ----- | -------------- | ------------ | ----------- |
 | 60 Gb | **3:56 min**   | **$0.057**   | 79 GiB      |
 | 90 Gb | **7:54 min**   | **$0.114**   | 113 GiB     |
 
-The whole instance, from launch to shutdown (start, fetch of the reads and pbhifiasm from S3, assembly, upload of the
-contig GFAs to S3): 60 Gb 5:42 min ($0.082), 90 Gb 9:45 min ($0.140).
+The whole instance, from launch to shutdown: 60 Gb 5:42 min ($0.082), 90 Gb 9:45 min ($0.140). That is start, fetch of
+the reads and pbhifiasm from S3, the assembly and the upload of the contig GFAs to S3.
 
 The contigs on GRCh38: [pbalign, Contig Alignment](pbalign.md#contig-alignment).
 
@@ -59,7 +62,8 @@ md5sum hg002.60G.hap1.fa hg002.60G.hap2.fa
 | `hap1.fa` md5 | `5299cd3bef1c3f4e37c1e74d2189ce47` | `48e12f68ea5e32658237bec2fe16fce9` |
 | `hap2.fa` md5 | `31f1908aa8ec9d1a8c4a1f9adf2a91cd` | `8e5e07ee54eff4952fc0ac7cc27bff88` |
 
-The same reads and the same binary give the same contigs: the warmup and the timed run of Fastest, and the run of Cheapest with 64 threads, match.
+The same reads and the same binary give the same contigs. The warmup and the timed run of Fastest and the Cheapest runs
+with 64 threads all match.
 
 Download: release [20261130](../README.md#downloads).
 
