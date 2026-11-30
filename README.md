@@ -1,4 +1,4 @@
-<img src="docs/img/pblab-header.png" alt="pblab: PacBio HiFi analysis tools. Minutes, not hours." width="100%">
+<img src="docs/img/pblab-header.png" alt="pblab: pbhifiasm, pbalign, pbcall" width="100%">
 
 Fast tools for PacBio HiFi data, built to work together:
 
