@@ -68,9 +68,13 @@ A genome in the cloud: reads to sorted BAM, then the variants, one step after th
 
 ## Accuracy at a glance
 
-F1 against the T2T-Q100 v1.1 truth of HG002 (small variants: pbhappy; SVs: pbtruvari). A: pbalign, then pbcall. B: pbhifiasm,
-the contigs on GRCh38, the lift, then pbcall with the assembly. C: pbalign, then pbdv. GIAB v4.2.1, aardvark, recall,
-precision, FN and FP: [Accuracy](docs/accuracy.md).
+HG002, F1 against the T2T-Q100 v1.1 truth. pbcall was trained on this read set, so its numbers are in-sample.
+
+- **A**: pbalign → pbcall
+- **B**: pbhifiasm → contigs + lift → pbcall
+- **C**: pbalign → pbdv
+
+More truths, HG003 and all metrics: [Accuracy](docs/accuracy.md).
 
 **60 Gb**
 
