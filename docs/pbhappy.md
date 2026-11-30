@@ -1,8 +1,9 @@
 # pbhappy
 
-Small-variant benchmarking against GIAB with stratifications: a reimplementation of hap.py and its RTG Tools vcfeval engine in C++, written after reading their source.
+Small-variant benchmarking against GIAB, with stratifications. A reimplementation of hap.py and its RTG Tools vcfeval
+engine in C++, written after reading their source.
 
-All numbers: HG002 (PacBio Revio, SPRQ-Nx chemistry, public), 60 and 90 Gb of HiFi reads, GRCh38.
+All numbers: HG002 (PacBio Revio, SPRQ-Nx chemistry, public data), 60 and 90 Gb of HiFi reads, GRCh38.
 
 | Reads | Comparison                                              | Setup                            | Time      | Peak memory |
 | ----- | ------------------------------------------------------- | -------------------------------- | --------- | ----------- |
@@ -11,8 +12,9 @@ All numbers: HG002 (PacBio Revio, SPRQ-Nx chemistry, public), 60 and 90 Gb of Hi
 | 60 Gb | pbcall VCF vs GIAB v4.2.1, 127 strata, vcfeval engine   | 128 cores + SMT, `--threads 256` | **8.0 s** | 24 GiB      |
 | 90 Gb | pbcall VCF vs GIAB v4.2.1, 127 strata, vcfeval engine   | 128 cores + SMT, `--threads 256` | **8.1 s** | 24 GiB      |
 
-- It scored the small variants of these pages: [Accuracy](accuracy.md). `q.vcf.gz`: the pbcall VCF with its haploid
-  chrX and chrY calls written as homozygous ([Reproduce](reproduce.md#6-scoring)).
+- pbhappy scored the small variants of these pages: [Accuracy](accuracy.md).
+- `q.vcf.gz` is the pbcall VCF, with its haploid chrX and chrY calls written as homozygous
+  ([Reproduce](reproduce.md#6-scoring)).
 
 ```bash
 pbhappy HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz q.vcf.gz --pass-only -r human_GRCh38_no_alt_analysis_set.fasta \

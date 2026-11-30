@@ -1,8 +1,9 @@
 # pbtruvari
 
-SV benchmarking with bench, refine and ga4gh: a reimplementation of truvari 4.2.2 in C++, written after reading its source. It gives the same records as truvari 4.2.2.
+SV benchmarking with bench, refine and ga4gh. A reimplementation of truvari 4.2.2 in C++, written after reading its
+source. It gives the same records as truvari 4.2.2.
 
-All numbers: HG002 (PacBio Revio, SPRQ-Nx chemistry, public), 60 and 90 Gb of HiFi reads, GRCh38.
+All numbers: HG002 (PacBio Revio, SPRQ-Nx chemistry, public data), 60 and 90 Gb of HiFi reads, GRCh38.
 
 | Reads | Comparison                                        | Setup                       | Time     | Peak memory |
 | ----- | ------------------------------------------------- | --------------------------- | -------- | ----------- |

@@ -10,7 +10,8 @@ HG002 ([public PacBio Revio data, SPRQ-Nx chemistry](reproduce.md#1-data)): [60 
 
 ### Fastest
 
-One AMD EPYC 9755 CPU, 128 cores + SMT, `-j 256`; one warmup run, then 3 timed runs per row, the median ([Method](method.md)).
+One AMD EPYC 9755 CPU (128 cores + SMT), `-j 256`. One warmup run, then 3 timed runs per row; the tables show the
+median ([Method](method.md)).
 
 **Index of GRCh38** (once per reference)
 
@@ -38,19 +39,21 @@ One AMD EPYC 9755 CPU, 128 cores + SMT, `-j 256`; one warmup run, then 3 timed r
 
 ### Cheapest
 
-The sorted BAM + BAI on AWS EC2 m7a.16xlarge spot instances (64 cores, 256 GiB, `-j 64`), us-east-1d, 2026-11-25,
-at the spot price of that day ($0.9318/h); the mean of 3 instances each. Compute cost: the pbalign run itself at
-the spot price of the instance. The records are the same as those of Fastest above.
+The sorted BAM + BAI on AWS EC2 m7a.16xlarge spot instances (64 cores, 256 GiB, `-j 64`), us-east-1d, 2026-11-25. The
+mean of 3 instances each. Compute cost: the pbalign run at the spot price of that day ($0.9318/h). The records are the
+same as those of Fastest above.
 
 | Reads | pbalign time | Compute cost | Peak memory |
 | ----- | ------------ | ------------ | ----------- |
 | 60 Gb | **59 s**     | **$0.015**   | 57 GiB      |
 | 90 Gb | **1:28 min** | **$0.023**   | 73 GiB      |
 
-The whole instance, from launch to shutdown (start, fetch of the reads, index and pbalign from S3 with the AWS CLI's
-CRT client, pbalign, upload of the BAM + BAI to S3): 60 Gb 1:45 min ($0.027), 90 Gb 2:23 min ($0.037).
+The whole instance, from launch to shutdown: 60 Gb 1:45 min ($0.027), 90 Gb 2:23 min ($0.037). That is start, fetch of
+the reads, index and pbalign from S3 (AWS CLI with its CRT client), the pbalign run and the upload of the BAM + BAI to
+S3.
 
-- `--max-memory` sets the memory budget of pbalign (default `auto`: the RAM, the cgroup or the address-space limit).
+- `--max-memory` sets the memory budget of pbalign. The default `auto` takes the RAM, the cgroup or the address-space
+  limit.
 
 ```bash
 pbalign index -j 256 human_GRCh38_no_alt_analysis_set.fasta GRCh38.pai  # once
@@ -61,7 +64,13 @@ Commands for this data set: [Reproduce](reproduce.md).
 
 ## Other genomes
 
-Seven more species, from a 0.5 Gb insect genome to the 94 Gb mistletoe genome, with two hexaploid plants, and a human tumor/normal pair. Unsorted BAM, default options, pbalign ed11c12 (the version before beab3d9). The colo829 index is the GRCh38 index above. One AMD EPYC 9755 CPU, 128 cores + SMT, `-j 256`; one warmup run per data set, then one run ([Method](method.md)).
+Seven more species, from a 0.5 Gb insect genome to the 94 Gb mistletoe genome, two of them hexaploid plants, and a human
+tumor/normal pair.
+
+- Unsorted BAM, default options, pbalign ed11c12 (the version before beab3d9).
+- The colo829 index is the GRCh38 index above.
+- One AMD EPYC 9755 CPU (128 cores + SMT), `-j 256`. One warmup run per data set, then one timed run
+  ([Method](method.md)).
 
 | Set       | Reads  | Genome  | Index | Index memory | Align        | CPU time | Align memory |
 | --------- | ------ | ------- | ----- | ------------ | ------------ | -------- | ------------ |
@@ -96,8 +105,8 @@ pbalign align -j 256 ref.pai reads.fofn aligned.bam  # reads.fofn: the BAM or FA
 
 ## Human genome
 
-The contigs of [pbhifiasm](pbhifiasm.md) of the same HG002 read sets (each haplotype one FASTA) aligned to GRCh38 with
-`--preset CONTIG`, pbalign beab3d9.
+The [pbhifiasm](pbhifiasm.md) contigs of the same HG002 read sets, one FASTA per haplotype, aligned to GRCh38 with
+`--preset CONTIG`. pbalign beab3d9.
 
 | Read set | Haplotype | Contigs | Length  | N50     |
 | -------- | --------- | ------- | ------- | ------- |
@@ -144,10 +153,9 @@ Same setup as Fastest above.
 
 ### Cheapest
 
-AWS EC2 m7a.16xlarge spot instance (64 cores, 256 GiB, `-j 64`, `--max-memory 64G`), sorted BAM, us-east-1c, 2026-11-30, at the
-spot price of that day ($0.8653/h): the instance of the assembly
-route, which then runs the lift and [pbcall](pbcall.md#with-the-assembly-and-the-lift). Compute cost in bold; peak
-memory after the comma.
+AWS EC2 m7a.16xlarge spot instance (64 cores, 256 GiB, `-j 64`, `--max-memory 64G`), sorted BAM, us-east-1c, 2026-11-30,
+spot price $0.8653/h. This is the instance of the assembly route; it then runs the lift and
+[pbcall](pbcall.md#with-the-assembly-and-the-lift). Compute cost in bold, peak memory after the comma.
 
 | Step | 60 Gb                         | 90 Gb                          |
 | ---- | ----------------------------- | ------------------------------ |
@@ -161,9 +169,11 @@ pbalign align -j 256 --preset CONTIG --sort GRCh38.contig.pai hap1.fa hap1.bam  
 
 # Lift
 
-The reads aligned to GRCh38 and to the sample's own contigs (hap1 + hap2) in one pass: a read that the guards allow
-takes its place on the reference through its contig, the others keep their GRCh38 record. The input of the contigs
-is the sorted contig BAMs of [Contig Alignment](#contig-alignment); every read is in the output. pbalign beab3d9.
+The reads aligned to GRCh38 and to the sample's own contigs (hap1 + hap2) in one pass. pbalign beab3d9.
+
+- A read that the guards allow takes its place on the reference through its contig.
+- The other reads keep their GRCh38 record. Every read is in the output.
+- The contigs come in as the sorted contig BAMs of [Contig Alignment](#contig-alignment).
 
 ## Human genome
 
