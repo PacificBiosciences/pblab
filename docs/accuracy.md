@@ -1,29 +1,38 @@
 # Accuracy
 
-HG002 (PacBio Revio, SPRQ-Nx chemistry, public), 60 and 90 Gb of HiFi reads, GRCh38; a second genome:
-[HG003](#hg003). Three workflows:
+HG002: PacBio Revio, SPRQ-Nx chemistry, public data, 60 and 90 Gb of HiFi reads, GRCh38. A second genome:
+[HG003](#hg003).
+
+Three workflows:
 
 - **A**: pbalign → pbcall
 - **B**: pbhifiasm → contigs → lift → pbcall
 - **C**: pbalign → pbdv
 
-> **pbcall: preview metrics.** pbcall is not part of the release. Workflows A and B show what it does today; workflow C uses
-> released tools only. pbcall's models were trained with this HG002 read set on every chromosome but chr20, so its HG002
-> numbers are in-sample. HG003 is in no training set, but it is HG002's father.
+> **pbcall: preview metrics.** pbcall is not part of the release. Workflows A and B show what it does today; workflow C
+> uses released tools only.
+>
+> pbcall's models were trained with this HG002 read set, on every chromosome but chr20. Its HG002 numbers are therefore
+> in-sample. HG003 is in no training set, but it is HG002's father.
 
-pbcall ran with `--haploid-xy` and its panel; B with the lifted reads and `--asm-bam` ([pbcall](pbcall.md)). C is the
-pbdv VCF of the Fastest run (RTX PRO 6000). Best F1 of each
-row group in bold. The VCFs, truths and commands: [Reproduce](reproduce.md).
+How the calls were made:
+
+- pbcall ran with `--haploid-xy` and its panel. In B it reads the lifted reads and the contigs (`--asm-bam`)
+  ([pbcall](pbcall.md)).
+- C is the pbdv VCF of the Fastest run (RTX PRO 6000).
+
+The best F1 of each row group is in bold. VCFs, truths and commands: [Reproduce](reproduce.md).
 
 ## Small variants
 
-PASS calls, scored with pbhappy (vcfeval engine, the 127 GIAB v2.0 stratifications). pbcall writes the chrX and chrY
-calls outside the PARs haploid; the scored VCFs have them written as homozygous (diploid), as hap.py expects for a male
-sample ([Reproduce](reproduce.md#6-scoring)).
+PASS calls, scored with pbhappy: the vcfeval engine and the 127 GIAB v2.0 stratifications.
+
+pbcall writes the chrX and chrY calls outside the PARs as haploid. hap.py expects them as homozygous for a male sample,
+so the scored VCFs have them written that way ([Reproduce](reproduce.md#6-scoring)).
 
 ### T2T-Q100 v1.1
 
-The small-variant benchmark (smvar), the more complete truth; pbhappy with `--star-as-ref --gender male`.
+The small-variant benchmark (smvar), the more complete truth. pbhappy runs with `--star-as-ref --gender male`.
 
 **60 Gb**
 
@@ -51,10 +60,16 @@ The small-variant benchmark (smvar), the more complete truth; pbhappy with `--st
 
 The noinconsistent BED, chr1–22.
 
-Against GIAB v4.2.1, A is slightly ahead of B for SNPs; for indels they are even. The two truths disagree on the calls where A and B differ: of the PASS
-SNPs that only B calls (inside both benchmark regions), T2T-Q100 confirms 97% at 60 Gb and 98% at 90 Gb; of those that
-only A calls, 20% and 10% ([Reproduce](reproduce.md#6-scoring)). GIAB v4.2.1 was built mostly from reads aligned to
-GRCh38 ([Wagner et al. 2022](https://doi.org/10.1016/j.xgen.2022.100128)); B places the reads through the sample's own
+Against GIAB v4.2.1, A is slightly ahead of B for SNPs. For indels they are even.
+
+The two truths disagree where A and B differ. Take the PASS SNPs inside both benchmark regions
+([Reproduce](reproduce.md#6-scoring)):
+
+- Of the SNPs only B calls, T2T-Q100 confirms 97% (60 Gb) and 98% (90 Gb).
+- Of the SNPs only A calls, it confirms 20% and 10%.
+
+GIAB v4.2.1 was built mostly from reads aligned to GRCh38
+([Wagner et al. 2022](https://doi.org/10.1016/j.xgen.2022.100128)). B places the reads through the sample's own
 assembly.
 
 **60 Gb**
@@ -81,10 +96,14 @@ assembly.
 
 ## Structural variants
 
-T2T-Q100 v1.1 SV benchmark (stvar, draft V0.019), scored with pbtruvari: `bench --passonly --pick ac --dup-to-ins`, then
-`refine` (multi-allelic records split first). Numbers from `refine.variant_summary.json`. refine counts the truth in
-the regions it rescored, so the truth total differs a little by workflow (60 Gb: A 24,748, B 26,759). pbdv calls no
-SVs.
+The T2T-Q100 v1.1 SV benchmark (stvar, draft V0.019), scored with pbtruvari:
+
+1. split the multi-allelic records;
+2. `bench --passonly --pick ac --dup-to-ins`;
+3. `refine`; the numbers are from `refine.variant_summary.json`.
+
+refine counts the truth in the regions it rescored, so the truth total differs a little by workflow (60 Gb: A 24,748,
+B 26,759). pbdv calls no SVs.
 
 **60 Gb**
 
@@ -102,11 +121,18 @@ SVs.
 
 ## aardvark
 
-[aardvark](https://github.com/PacificBiosciences/aardvark) v1.2.0, all PASS calls without symbolic alleles, split into
-biallelic records: `compare --preset small` against GIAB v4.2.1 and T2T-Q100 v1.1 smvar, and `--preset large` against the
-complete T2T-Q100 v1.1 ("full": small variants and SVs). F1 of all variants; the best F1 of each column in bold. GT
-scores each variant with its genotype, with FN + FP variants in brackets; BASEPAIR scores the bases of the haplotypes,
-with FN + FP bases in brackets. The "Small" columns are GT. pbdv calls no SVs, so its full scores miss them.
+[aardvark](https://github.com/PacificBiosciences/aardvark) v1.2.0 on all PASS calls without symbolic alleles, split
+into biallelic records:
+
+- **Small**: `compare --preset small` against GIAB v4.2.1 and against T2T-Q100 v1.1 smvar.
+- **Full**: `compare --preset large` against the complete T2T-Q100 v1.1 (small variants and SVs).
+
+Two scores, both as F1 of all variants:
+
+- **GT** scores each variant with its genotype; FN + FP variants in brackets. The "Small" columns are GT.
+- **BASEPAIR** scores the bases of the haplotypes; FN + FP bases in brackets.
+
+The best F1 of each column is in bold. pbdv calls no SVs, so its full scores miss them.
 
 **60 Gb**
 
@@ -126,15 +152,18 @@ with FN + FP bases in brackets. The "Small" columns are GT. pbdv calls no SVs, s
 
 ## HG003
 
-HG003, the father of HG002 (PacBio Revio, SPRQ chemistry, public), is the second genome. It is in no training set of
-pbcall, but half of its genome is shared with HG002. 60 and 90 Gb of HiFi reads, the same commands as for HG002 ([Reproduce](reproduce.md)); pbalign
-beab3d9, pbdv on the RTX PRO 6000 ([Method](method.md)). The truth is GIAB v4.2.1 (the noinconsistent BED, chr1–22): T2T-Q100 has no truth for HG003, and GIAB has no SV truth for
-it.
+HG003 is the father of HG002: PacBio Revio, SPRQ chemistry, public data. It is in no training set of pbcall, but half
+of its genome is shared with HG002.
+
+- 60 and 90 Gb of HiFi reads, the same commands as for HG002 ([Reproduce](reproduce.md)).
+- pbalign beab3d9; pbdv on the RTX PRO 6000 ([Method](method.md)).
+- The truth is GIAB v4.2.1 (the noinconsistent BED, chr1–22). T2T-Q100 has no truth for HG003, and GIAB has no SV truth
+  for it.
 
 ### Small variants, GIAB v4.2.1
 
-pbhappy as above. As for HG002, A is ahead of B for SNPs against GIAB v4.2.1; for indels B is slightly ahead (by
-0.003 at 60 Gb and 0.008 at 90 Gb). Without a T2T-Q100 truth, HG003 cannot check the calls where they differ.
+pbhappy as above. As for HG002, A is ahead of B for SNPs. For indels B is slightly ahead: by 0.003 at 60 Gb and 0.008
+at 90 Gb. HG003 has no T2T-Q100 truth, so it cannot check the calls where A and B differ.
 
 **60 Gb**
 

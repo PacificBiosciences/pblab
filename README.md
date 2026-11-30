@@ -11,13 +11,27 @@
      '--> HiFi => assemble => align => call => score
 ```
 
-Fast tools for HiFi data analysis, tuned to work together: pbalign aligns, pbhifiasm assembles, pbdv calls small variants, pbhappy and pbtruvari score calls against truth sets; pbcall (preview metrics, not part of release 20261130) calls SNVs, indels and SVs. [Download](#downloads) release 20261130. The human numbers are for HG002 (PacBio Revio, SPRQ-Nx chemistry, public), 60 and 90 Gb of HiFi reads, GRCh38; [Accuracy](docs/accuracy.md) adds HG003, the father of HG002, and [pbalign](docs/pbalign.md#other-genomes) seven more species.
+Fast tools for PacBio HiFi data, built to work together:
 
-pbhifiasm, pbdv, pbhappy and pbtruvari reimplement hifiasm, DeepVariant, hap.py (with RTG Tools vcfeval) and truvari. pblab is not affiliated with or endorsed by Google, Illumina, Real Time Genomics or the authors of these tools; their names describe what is reimplemented.
+- **pbalign** aligns reads and contigs
+- **pbhifiasm** assembles both haplotypes
+- **pbdv** calls small variants
+- **pbhappy** and **pbtruvari** score calls against truth sets
+- **pbcall** calls SNVs, indels and SVs (preview metrics, not part of the release)
+
+[Download](#downloads) release 20261130.
+
+The human numbers are for HG002: PacBio Revio, SPRQ-Nx chemistry, public data, 60 and 90 Gb of HiFi reads, GRCh38.
+[Accuracy](docs/accuracy.md) adds HG003, the father of HG002. [pbalign](docs/pbalign.md#other-genomes) adds seven more
+species.
+
+pbhifiasm, pbdv, pbhappy and pbtruvari reimplement hifiasm, DeepVariant, hap.py (with RTG Tools vcfeval) and truvari.
+pblab is not affiliated with or endorsed by Google, Illumina, Real Time Genomics or the authors of these tools. Their
+names only describe what is reimplemented.
 
 ## Fastest
 
-Time per genome on one AMD EPYC 9755 CPU, 128 cores + SMT (256 vCPU); pbcall and pbdv with one RTX PRO 6000.
+Time per genome on one AMD EPYC 9755 CPU (128 cores + SMT, 256 vCPU). pbcall and pbdv also use one RTX PRO 6000 GPU.
 
 | Tool                           | Task                        | Status       | 60 Gb        | 90 Gb        |
 | ------------------------------ | --------------------------- | ------------ | ------------ | ------------ |
@@ -31,7 +45,14 @@ Time per genome on one AMD EPYC 9755 CPU, 128 cores + SMT (256 vCPU); pbcall and
 
 ## Cheapest
 
-A genome in the cloud: reads to sorted BAM, then the variants, one step after the other on AWS EC2 spot instances, us-east-1, 2026-11-30 (pbalign align + sort: 2026-11-25). Compute cost: the run of the tool itself at the spot price of the day; the whole instance (start, fetch from S3, upload to S3) is on the tool pages. The last three rows are the assembly route (workflow B of [Accuracy](docs/accuracy.md)): the assembly from the reads, its contigs on GRCh38 and the lift of the reads (one pbalign step, with the contig index), then pbcall with the lifted reads and the contigs; it needs no separate alignment. The steps after the assembly ran on one instance.
+One genome in the cloud, step by step, on AWS EC2 spot instances in us-east-1 (2026-11-30; pbalign align + sort:
+2026-11-25).
+
+- **Compute cost**: the run of the tool at the spot price of that day. Each tool page also gives the whole instance:
+  start, fetch from S3, run, upload to S3.
+- **The last three rows** are the assembly route (workflow B): assemble the reads, put the contigs on GRCh38 and lift
+  the reads in one pbalign step, then call with pbcall. This route needs no separate alignment. The steps after the
+  assembly ran on one instance.
 
 **60 Gb**
 
@@ -102,7 +123,11 @@ More truths, HG003 and all metrics: [Accuracy](docs/accuracy.md).
 
 ## Downloads
 
-Release [20261130](https://github.com/PacificBiosciences/pblab/releases/tag/20261130): pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99 for Linux x86-64, the builds that made the numbers of these pages ([Method](docs/method.md#versions)). pbcall (preview metrics) is not part of it. glibc 2.17 or newer; pbdv on a GPU needs an NVIDIA driver. What changed between releases: [CHANGELOG](CHANGELOG.md).
+Release [20261130](https://github.com/PacificBiosciences/pblab/releases/tag/20261130) for Linux x86-64: pbalign,
+pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99. These are the builds that made the numbers on these pages
+([Method](docs/method.md#versions)). pbcall (preview metrics) is not part of it.
+
+It needs glibc 2.17 or newer; pbdv on a GPU also needs an NVIDIA driver. What changed: [CHANGELOG](CHANGELOG.md).
 
 ```bash
 curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261130/pblab-20261130-linux-x86_64.tar.xz
@@ -118,7 +143,11 @@ pbalign --version
 
 Inside: `bin/`, `SHA256SUMS` of the binaries and `README.md` with the commits.
 
-Earlier: release [20261126b](https://github.com/PacificBiosciences/pblab/releases/tag/20261126b), and release [20261021](https://github.com/PacificBiosciences/pblab/releases/tag/20261021) (pbweave, pbdv, pbhappy, pbtruvari, pbsamoa; BSD-3-Clause-Clear): older builds than those of these pages ([CHANGELOG](CHANGELOG.md)).
+Earlier releases, with older builds than those of these pages:
+
+- [20261126b](https://github.com/PacificBiosciences/pblab/releases/tag/20261126b)
+- [20261021](https://github.com/PacificBiosciences/pblab/releases/tag/20261021): pbweave, pbdv, pbhappy, pbtruvari,
+  pbsamoa; BSD-3-Clause-Clear
 
 ---
 
