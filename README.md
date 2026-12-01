@@ -141,13 +141,6 @@ pbalign --version
 
 Inside: `bin/`, `SHA256SUMS` of the binaries and `README.md` with the commits.
 
-Earlier releases, with older builds than those of these pages:
-
-- [20261130](https://github.com/PacificBiosciences/pblab/releases/tag/20261130)
-- [20261126b](https://github.com/PacificBiosciences/pblab/releases/tag/20261126b)
-- [20261021](https://github.com/PacificBiosciences/pblab/releases/tag/20261021): pbweave, pbdv, pbhappy, pbtruvari,
-  pbsamoa; BSD-3-Clause-Clear
-
 ---
 
 For Research Use Only. Not for use in diagnostic procedures.
