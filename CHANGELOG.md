@@ -2,6 +2,15 @@
 
 The important changes of each pblab release, newest first. The commits of each build: [Method](docs/method.md#versions).
 
+## 20261201b (2026-12-01)
+
+- pbhifiasm uses less memory by default, at the same speed and with the same contigs. The new option `--memory-preset`
+  gives two low-memory modes: `LOW_MEMORY` needs about half the memory at about 2x the time; `ULTRA_LOW_MEMORY` needs
+  less again.
+- pbhappy reads IUPAC codes in the reference as N, as RTG Tools does. The NCBI GRCh38 FASTA now works as it is, with the
+  same scores as the GIAB reference.
+- Replaces release 20261201.
+
 ## 20261130b (2026-11-30)
 
 - pbalign breaks ties between equal alignments with a per-read hash (new option `--seed`, as in minimap2). Reads in

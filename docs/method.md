@@ -48,18 +48,18 @@ pbcall with the assembly) ran on one instance, one after the other.
 
 ## Versions
 
-Measured 2026-11-25 to 2026-11-30. Release [20261130b](../README.md#downloads) ships these builds:
+Measured 2026-11-25 to 2026-12-01. Release [20261201b](../README.md#downloads) ships these builds:
 
 | Tool      | Commit  | Note                                                                                                               |
 | --------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
 | pbalign   | 901aa3c | the times are of beab3d9 and ed11c12 (the same speed; 901aa3c breaks ties between equal alignments)                |
-| pbhifiasm | 0de7573 | the CPU build                                                                                                      |
+| pbhifiasm | a6e1e49 | the CPU build, with mimalloc v3; Cheapest ran 0de7573 (the same contigs, at the same speed)                         |
 | pbdv      | 24d4f71 | Fastest ran eb4c1ca and Cheapest 524b26f, with the same VCF (the later commits change the help and small hosts)    |
-| pbhappy   | 5ea929c |                                                                                                                    |
+| pbhappy   | c510634 | the scores are of 5ea929c (c510634 also reads IUPAC codes in the reference as N; the same scores)                |
 | pbtruvari | d7ea9d0 |                                                                                                                    |
 | pbsamoa   | ac74906 |                                                                                                                    |
 | pbcall    | 343a246 | preview metrics, not part of the release; with its panel (221 samples, without HG002, HG003, HG004)                |
 
-All report version 26.3.99. Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#3-software)).
+All report version 26.3.99. Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#2-software)).
 
 [Back to the overview](../README.md)

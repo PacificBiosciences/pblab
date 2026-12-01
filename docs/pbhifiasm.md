@@ -8,7 +8,7 @@ HiFi assembler: a reimplementation of hifiasm, tuned for speed.
 
 ## Human genome
 
-HG002 ([public PacBio Revio data, SPRQ-Nx chemistry](reproduce.md#1-data)): [60 and 90 Gb](reproduce.md#4-read-sets) of HiFi reads.
+HG002 ([public PacBio Revio data, SPRQ-Nx chemistry](reproduce.md#3-data)): [60 and 90 Gb](reproduce.md#4-read-sets) of HiFi reads.
 
 ### Fastest
 
@@ -17,8 +17,8 @@ One AMD EPYC 9755 CPU (128 cores + SMT), `-j 256`. One warmup run per data set, 
 
 | Reads | Time         | CPU time | Peak memory |
 | ----- | ------------ | -------- | ----------- |
-| 60 Gb | **1:26 min** | 5.2 h    | 102 GiB     |
-| 90 Gb | **2:42 min** | 10.2 h   | 141 GiB     |
+| 60 Gb | **1:25 min** | 5.1 h    | 89 GiB      |
+| 90 Gb | **2:39 min** | 10.1 h   | 123 GiB     |
 
 The contigs (the warmup run gave the same):
 
@@ -31,9 +31,10 @@ The contigs (the warmup run gave the same):
 
 ### Cheapest
 
-AWS EC2 m7a.16xlarge spot instances (64 cores, 256 GiB, `-j 64`), us-east-1c, 2026-11-30. The mean of 2 instances per
-data set. Compute cost: the pbhifiasm run at the spot price of that day ($0.8653/h). The contigs are the same as those of
-Fastest above (same md5s).
+AWS EC2 m7a.16xlarge spot instances (64 cores, 256 GiB, `-j 64`), us-east-1c, 2026-11-30, with the pbhifiasm of
+release 20261130b (0de7573; the same contigs as this release, at the same speed). The mean of 2 instances per data set.
+Compute cost: the pbhifiasm run at the spot price of that day ($0.8653/h). The contigs are the same as those of Fastest
+above (same md5s).
 
 | Reads | pbhifiasm time | Compute cost | Peak memory |
 | ----- | -------------- | ------------ | ----------- |
@@ -44,6 +45,27 @@ The whole instance, from launch to shutdown: 60 Gb 5:42 min ($0.082), 90 Gb 9:45
 the reads and pbhifiasm from S3, the assembly and the upload of the contig GFAs to S3.
 
 The contigs on GRCh38: [pbalign, Contig Alignment](pbalign.md#contig-alignment).
+
+### Less memory
+
+The option `--memory-preset` trades time for memory:
+
+- `FAST_MODE` (the default): the fastest mode.
+- `LOW_MEMORY`: about half the memory, at about 2x the time.
+- `ULTRA_LOW_MEMORY`: the smallest memory, at about 2.6x the time.
+
+60 Gb, one AMD EPYC 9755 CPU (128 cores + SMT), `-j 256`. One timed run per row, 2026-12-01.
+
+| pbhifiasm                       | Time         | CPU time | Peak memory |
+| ------------------------------- | ------------ | -------- | ----------- |
+| Release 20261130b (0de7573)     | **1:26 min** | 5.1 h    | 102 GiB     |
+| This release, `FAST_MODE`       | **1:25 min** | 5.1 h    | 89 GiB      |
+| This release, `LOW_MEMORY`      | **2:42 min** | 9.4 h    | 49 GiB      |
+| This release, `ULTRA_LOW_MEMORY`| **3:46 min** | 11.2 h   | 40 GiB      |
+
+```bash
+pbhifiasm -j 256 --memory-preset LOW_MEMORY -o hg002.60G hg002.60G.reads.bam
+```
 
 ## Reproduce
 
@@ -65,6 +87,6 @@ md5sum hg002.60G.hap1.fa hg002.60G.hap2.fa
 The same reads and the same binary give the same contigs. The warmup and the timed run of Fastest and the Cheapest runs
 with 64 threads all match.
 
-Download: release [20261130b](../README.md#downloads).
+Download: release [20261201b](../README.md#downloads).
 
 [Back to the overview](../README.md)

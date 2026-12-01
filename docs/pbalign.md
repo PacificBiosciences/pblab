@@ -6,7 +6,7 @@ HiFi mapper and aligner. Writes BAM or CRAM, unsorted or sorted with index.
 
 ## Human genome
 
-HG002 ([public PacBio Revio data, SPRQ-Nx chemistry](reproduce.md#1-data)): [60 and 90 Gb](reproduce.md#4-read-sets) of HiFi reads aligned to GRCh38.
+HG002 ([public PacBio Revio data, SPRQ-Nx chemistry](reproduce.md#3-data)): [60 and 90 Gb](reproduce.md#4-read-sets) of HiFi reads aligned to GRCh38.
 
 ### Fastest
 
@@ -210,6 +210,6 @@ pbalign index -j 256 contigs.fa contigs.pai
 pbalign align -j 256 --sort --assembly-index contigs.pai --assembly-bam hap1.bam,hap2.bam GRCh38.pai reads.bam lifted.bam
 ```
 
-Download: release [20261130b](../README.md#downloads).
+Download: release [20261201b](../README.md#downloads).
 
 [Back to the overview](../README.md)

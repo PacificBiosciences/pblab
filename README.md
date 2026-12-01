@@ -17,7 +17,7 @@ Fast tools for PacBio HiFi data, built to work together:
 - **pbhappy** and **pbtruvari** score calls against truth sets
 - **pbcall** calls SNVs, indels and SVs (preview metrics, not part of the release)
 
-[Download](#downloads) release 20261130b.
+[Download](#downloads) release 20261201b.
 
 The human numbers are for HG002: PacBio Revio, SPRQ-Nx chemistry, public data, 60 and 90 Gb of HiFi reads, GRCh38.
 [Accuracy](docs/accuracy.md) adds HG003, the father of HG002. [pbalign](docs/pbalign.md#other-genomes) adds seven more
@@ -35,7 +35,7 @@ Time per genome on one AMD EPYC 9755 CPU (128 cores + SMT, 256 vCPU). pbcall and
 | ------------------------------ | --------------------------- | ------------ | ------------ | ------------ |
 | [pbalign](docs/pbalign.md)     | Alignment, unsorted BAM     | preview      | **21 s**     | **32 s**     |
 |                                | Alignment, sorted BAM + BAI |              | **27 s**     | **40 s**     |
-| [pbhifiasm](docs/pbhifiasm.md) | Assembly, both haplotypes   | preview      | **1:26 min** | **2:42 min** |
+| [pbhifiasm](docs/pbhifiasm.md) | Assembly, both haplotypes   | preview      | **1:25 min** | **2:39 min** |
 | [pbcall](docs/pbcall.md)       | SNV, indel and SV calling   | preview      | **1:22 min** | **1:22 min** |
 | [pbdv](docs/pbdv.md)           | Small-variant calling       | preview      | **29 s**     | **33 s**     |
 | [pbhappy](docs/pbhappy.md)     | Small-variant benchmarking  | preview      | **12 s**     | **14 s**     |
@@ -117,27 +117,27 @@ More truths, HG003 and all metrics: [Accuracy](docs/accuracy.md).
 - [Accuracy](docs/accuracy.md): all small-variant and SV results
 - [Reproduce](docs/reproduce.md): every file, version and command, and the checksums to compare with
 - [Method](docs/method.md): hardware, instances, runs
-- [Downloads](#downloads): release 20261130b
+- [Downloads](#downloads): release 20261201b
 
 ## Downloads
 
-Release [20261130b](https://github.com/PacificBiosciences/pblab/releases/tag/20261130b) for Linux x86-64: pbalign,
+Release [20261201b](https://github.com/PacificBiosciences/pblab/releases/tag/20261201b) for Linux x86-64: pbalign,
 pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99. These are the builds that made the numbers on these pages
 ([Method](docs/method.md#versions)). pbcall (preview metrics) is not part of it.
 
 It needs glibc 2.17 or newer; pbdv on a GPU also needs an NVIDIA driver. What changed: [CHANGELOG](CHANGELOG.md).
 
 ```bash
-curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261130b/pblab-20261130b-linux-x86_64.tar.xz
-echo "8c7a4fb805e42c50508574984547e3bdc5b85632cd62f137b7816f1b484621a4  pblab-20261130b-linux-x86_64.tar.xz" | sha256sum -c
-tar -xJf pblab-20261130b-linux-x86_64.tar.xz
-export PATH=$PWD/pblab-20261130b-linux-x86_64/bin:$PATH
+curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261201b/pblab-20261201b-linux-x86_64.tar.xz
+echo "011814d2e20ae4a1f961db5738bc1a91b706c9d75b5ed950ba86f5b5ef06671d  pblab-20261201b-linux-x86_64.tar.xz" | sha256sum -c
+tar -xJf pblab-20261201b-linux-x86_64.tar.xz
+export PATH=$PWD/pblab-20261201b-linux-x86_64/bin:$PATH
 pbalign --version
 ```
 
 | File                                  | SHA-256                                                            |
 | ------------------------------------- | ------------------------------------------------------------------ |
-| `pblab-20261130b-linux-x86_64.tar.xz` | `8c7a4fb805e42c50508574984547e3bdc5b85632cd62f137b7816f1b484621a4` |
+| `pblab-20261201b-linux-x86_64.tar.xz` | `011814d2e20ae4a1f961db5738bc1a91b706c9d75b5ed950ba86f5b5ef06671d` |
 
 Inside: `bin/`, `SHA256SUMS` of the binaries and `README.md` with the commits.
 
