@@ -43,23 +43,24 @@ pbcall with the assembly) ran on one instance, one after the other.
 - Compute cost = the time of the tool's run × the spot price per hour of the instance on that day (us-east-1). It uses
   the exact seconds; the tables round the time to whole seconds. The tool pages also give the whole instance, from
   launch to shutdown.
-- Accuracy: workflow C is the pbdv VCF of the Fastest run (RTX PRO 6000). The L4 VCF of Cheapest differs from it in the
-  last bits of floating point. Its scores differ by at most 9 variants (pbhappy, aardvark GT).
+- Accuracy: workflow C is the pbdv VCF of the Fastest run (RTX PRO 6000). On 2026-11-30, the L4 VCF of Cheapest differed
+  from the Fastest VCF of the same BAM in the last bits of floating point; their scores differed by at most 9 variants
+  (pbhappy, aardvark GT).
 
 ## Versions
 
-Measured 2026-11-25 to 2026-12-01. Release [20261201b](../README.md#downloads) ships these builds:
+Measured 2026-11-25 to 2026-12-03 (each table gives its date). Release [20261204](../README.md#downloads) ships these builds:
 
 | Tool      | Commit  | Note                                                                                                               |
 | --------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| pbalign   | 901aa3c | the times are of beab3d9 and ed11c12 (the same speed; 901aa3c breaks ties between equal alignments)                |
-| pbhifiasm | a6e1e49 | the CPU build, with mimalloc v3; Cheapest ran 0de7573 (the same contigs, at the same speed)                         |
-| pbdv      | 24d4f71 | Fastest ran eb4c1ca and Cheapest 524b26f, with the same VCF (the later commits change the help and small hosts)    |
-| pbhappy   | c510634 | the scores are of 5ea929c (c510634 also reads IUPAC codes in the reference as N; the same scores)                |
-| pbtruvari | d7ea9d0 |                                                                                                                    |
-| pbsamoa   | ac74906 |                                                                                                                    |
-| pbcall    | 343a246 | preview metrics, not part of the release; with its panel (221 samples, without HG002, HG003, HG004)                |
+| pbalign   | 7e60d30 |                                                                                                                    |
+| pbhifiasm | 4b430f4 | the CPU build, with mimalloc v3; the times are of a6e1e49 and 0de7573 (the same contigs; the later commits change only documents) |
+| pbdv      | 0ecfbaf | Cheapest ran 524b26f (the same VCF; the later commits change the help and small hosts)                              |
+| pbhappy   | 93a12a4 | reads IUPAC codes in the reference as N                                                                            |
+| pbtruvari | c20eb62 |                                                                                                                    |
+| pbsamoa   | 5aae64a |                                                                                                                    |
+| pbcall    | 4b2f1e9 | preview metrics, not part of the release; version 1.18.2 and later; CPU only; its panel (221 samples, without HG002, HG003, HG004) is built in |
 
-All report version 26.3.99. Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#2-software)).
+pbcall reports version 1.18.2, the other tools 26.3.99. Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#2-software)).
 
 [Back to the overview](../README.md)

@@ -11,7 +11,7 @@ section 1.
 ```text
 pblab/
 ├── bin/                 the pblab tools, aardvark
-├── ref/                 GRCh38 (FASTA, .fai), the pbalign indexes, pbcall.panel
+├── ref/                 GRCh38 (FASTA, .fai), the pbalign indexes
 ├── truth/
 │   ├── giab/            GIAB v4.2.1 small variants of HG002 and HG003
 │   ├── q100/            T2T-Q100 small variants and SVs of HG002
@@ -33,8 +33,8 @@ In a new shell, set the two variables again: `cd pblab && export PBLAB=$PWD PATH
 
 | Tool                                                  | Version           | Where                                                                                                                                                                                                                                                  |
 | ----------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.3.99           | release [20261201b](https://github.com/PacificBiosciences/pblab/releases/tag/20261201b): `pblab-20261201b-linux-x86_64.tar.xz`, sha256 `011814d2e20ae4a1f961db5738bc1a91b706c9d75b5ed950ba86f5b5ef06671d`; the commits in [Method](method.md#versions) |
-| pbcall                                                | 26.3.99 (343a246) | preview metrics, not part of the release; with its panel `pbcall.panel`                                                                                                                                                                                |
+| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.3.99           | release [20261204](https://github.com/PacificBiosciences/pblab/releases/tag/20261204): `pblab-20261204-linux-x86_64.tar.xz`, sha256 `4c3ae604cf16849fc1fb360d9ac621c14ccf0efd946bd538dbffe18908e724ef`; the commits in [Method](method.md#versions) |
+| pbcall                                                | 1.18.2 (4b2f1e9)  | preview metrics, not part of the release; its panel is built in                                                                                                                                                                                        |
 | bcftools                                              | 1.23              | GitHub release `samtools/bcftools`, built from source (`--write-index` needs 1.18 or newer)                                                                                                                                                            |
 | bedtools                                              | v2.31.0           | GitHub release `arq5x/bedtools2`: `bedtools.static`; for the A-or-B-only check                                                                                                                                                                         |
 | aardvark                                              | v1.2.0            | `https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz`, sha256 `b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0`                                                   |
@@ -43,14 +43,14 @@ In a new shell, set the two variables again: `cd pblab && export PBLAB=$PWD PATH
 ```bash
 cd $PBLAB
 # the pblab tools
-curl -fLO https://github.com/PacificBiosciences/pblab/releases/download/20261201b/pblab-20261201b-linux-x86_64.tar.xz
-echo "011814d2e20ae4a1f961db5738bc1a91b706c9d75b5ed950ba86f5b5ef06671d  pblab-20261201b-linux-x86_64.tar.xz" | sha256sum -c
-tar -xJf pblab-20261201b-linux-x86_64.tar.xz -C bin --strip-components=2 pblab-20261201b-linux-x86_64/bin
+curl -fLO https://github.com/PacificBiosciences/pblab/releases/download/20261204/pblab-20261204-linux-x86_64.tar.xz
+echo "4c3ae604cf16849fc1fb360d9ac621c14ccf0efd946bd538dbffe18908e724ef  pblab-20261204-linux-x86_64.tar.xz" | sha256sum -c
+tar -xJf pblab-20261204-linux-x86_64.tar.xz -C bin --strip-components=2 pblab-20261204-linux-x86_64/bin
 # aardvark
 curl -fLO https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
 echo "b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0  aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c
 tar -xzf aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz -C bin --strip-components=1 aardvark-v1.2.0-x86_64-unknown-linux-gnu/aardvark
-rm pblab-20261201b-linux-x86_64.tar.xz aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
+rm pblab-20261204-linux-x86_64.tar.xz aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
 # bedtools: the static binary of its GitHub release
 curl -fL -o bin/bedtools https://github.com/arq5x/bedtools2/releases/download/v2.31.0/bedtools.static
 echo "3f9fad3cc3cf48d3471b272c0ef5525db14f00790ed938e933ce3cf6f9111623  bin/bedtools" | sha256sum -c && chmod +x bin/bedtools
@@ -70,7 +70,7 @@ cp htslib-1.23/bgzip htslib-1.23/tabix samtools-1.23/samtools bcftools-1.23/bcft
 cd .. && rm -rf src
 ```
 
-pbcall is a preview and not part of the release: put `pbcall` into `bin/` and `pbcall.panel` into `ref/`.
+pbcall is a preview and not part of the release: put `pbcall` into `bin/`. Its panel is built in.
 
 ## 3. Data
 
@@ -187,7 +187,7 @@ READS=$PBLAB/reads/$SET.reads.bam
 
 # A: pbalign -> pbcall
 pbalign align -j 256 --sort $PBLAB/ref/GRCh38.pai $READS aligned.bam                   # without --sort: unsorted; aligned.cram: CRAM
-pbcall call -j 256 --haploid-xy --panel $PBLAB/ref/pbcall.panel $REF aligned.bam A.vcf.gz  # SNVs, indels, SVs
+pbcall -j 256 --haploid-xy $REF aligned.bam A.vcf.gz  # SNVs, indels, SVs
 
 # B: pbhifiasm -> contigs + lift -> pbcall
 pbhifiasm -j 256 -o asm $READS                                                         # asm.bp.hap{1,2}.p_ctg.gfa
@@ -199,7 +199,7 @@ cat hap1.fa hap2.fa > contigs.fa
 pbalign index -j 256 contigs.fa contigs.pai
 pbalign align -j 256 --sort --assembly-index contigs.pai --assembly-bam hap1.bam,hap2.bam $PBLAB/ref/GRCh38.pai \
     $READS lifted.bam
-pbcall call -j 256 --haploid-xy --panel $PBLAB/ref/pbcall.panel --asm-bam hap1.bam,hap2.bam $REF lifted.bam B.vcf.gz
+pbcall -j 256 --haploid-xy --asm-bam hap1.bam,hap2.bam $REF lifted.bam B.vcf.gz
 
 # C: pbalign -> pbdv
 pbdv run --device gpu --gpu-id 0 -j 128 --ref $REF --output-vcf C.vcf --output-gvcf C.g.vcf aligned.bam
@@ -208,8 +208,7 @@ pbdv run --device gpu --gpu-id 0 -j 128 --ref $REF --output-vcf C.vcf --output-g
 Threads as in [Method](method.md). For Cheapest:
 
 - one thread per vCPU: `-j 64` on m7a.16xlarge, `-j 16` for pbdv on g6.4xlarge (L4);
-- pbalign with `--max-memory 64G` for the contigs and the lift;
-- pbcall with `--device cpu`.
+- pbalign with `--max-memory 64G` for the contigs and the lift.
 
 ## 6. Scoring
 

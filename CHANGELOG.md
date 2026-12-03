@@ -2,6 +2,15 @@
 
 The important changes of each pblab release, newest first. The commits of each build: [Method](docs/method.md#versions).
 
+## 20261204 (2026-12-04)
+
+- pbalign aligns HiFi reads about 10% faster, contigs 20–50% faster and lifts about 15% faster, with the same accuracy.
+  Contigs and the lift need less memory.
+- pbalign writes the optional tags `MD` (`--MD`), `cs` (`--cs`) and `de` (`--de`), as minimap2 does.
+- pbalign `--preset TRANSCRIPT` has new options for spliced reads: `--junc-bed`, `--two-pass`, `--spsc` and
+  `--splice-strand`.
+- `pbalign index` no longer hangs when the process may start only a few threads.
+
 ## 20261201b (2026-12-01)
 
 - pbhifiasm uses less memory by default, at the same speed and with the same contigs. The new option `--memory-preset`

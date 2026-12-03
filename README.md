@@ -17,7 +17,7 @@ Fast tools for PacBio HiFi data, built to work together:
 - **pbhappy** and **pbtruvari** score calls against truth sets
 - **pbcall** calls SNVs, indels and SVs (preview metrics, not part of the release)
 
-[Download](#downloads) release 20261201b.
+[Download](#downloads) release 20261204.
 
 The human numbers are for HG002: PacBio Revio, SPRQ-Nx chemistry, public data, 60 and 90 Gb of HiFi reads, GRCh38.
 [Accuracy](docs/accuracy.md) adds HG003, the father of HG002. [pbalign](docs/pbalign.md#other-genomes) adds seven more
@@ -29,22 +29,22 @@ names only describe what is reimplemented.
 
 ## Fastest
 
-Time per genome on one AMD EPYC 9755 CPU (128 cores + SMT, 256 vCPU). pbcall and pbdv also use one RTX PRO 6000 GPU.
+Time per genome on one AMD EPYC 9755 CPU (128 cores + SMT, 256 vCPU). pbdv also uses one RTX PRO 6000 GPU.
 
 | Tool                           | Task                        | Status       | 60 Gb        | 90 Gb        |
 | ------------------------------ | --------------------------- | ------------ | ------------ | ------------ |
-| [pbalign](docs/pbalign.md)     | Alignment, unsorted BAM     | preview      | **21 s**     | **32 s**     |
-|                                | Alignment, sorted BAM + BAI |              | **27 s**     | **40 s**     |
+| [pbalign](docs/pbalign.md)     | Alignment, unsorted BAM     | preview      | **19 s**     | **28 s**     |
+|                                | Alignment, sorted BAM + BAI |              | **25 s**     | **36 s**     |
 | [pbhifiasm](docs/pbhifiasm.md) | Assembly, both haplotypes   | preview      | **1:25 min** | **2:39 min** |
-| [pbcall](docs/pbcall.md)       | SNV, indel and SV calling   | preview      | **1:22 min** | **1:22 min** |
-| [pbdv](docs/pbdv.md)           | Small-variant calling       | preview      | **29 s**     | **33 s**     |
-| [pbhappy](docs/pbhappy.md)     | Small-variant benchmarking  | preview      | **12 s**     | **14 s**     |
-| [pbtruvari](docs/pbtruvari.md) | SV benchmarking             | preview      | **23 s**     | **16 s**     |
+| [pbcall](docs/pbcall.md)       | SNV, indel and SV calling   | preview      | **1:53 min** | **2:14 min** |
+| [pbdv](docs/pbdv.md)           | Small-variant calling       | preview      | **31 s**     | **36 s**     |
+| [pbhappy](docs/pbhappy.md)     | Small-variant benchmarking  | preview      | **13 s**     | **14 s**     |
+| [pbtruvari](docs/pbtruvari.md) | SV benchmarking             | preview      | **24 s**     | **16 s**     |
 
 ## Cheapest
 
-One genome in the cloud, step by step, on AWS EC2 spot instances in us-east-1 (2026-11-30; pbalign align + sort:
-2026-11-25).
+One genome in the cloud, step by step, on AWS EC2 spot instances in us-east-1 (2026-12-03; pbhifiasm and pbdv:
+2026-11-30).
 
 - **Compute cost**: the run of the tool at the spot price of that day. Each tool page also gives the whole instance:
   start, fetch from S3, run, upload to S3.
@@ -56,32 +56,32 @@ One genome in the cloud, step by step, on AWS EC2 spot instances in us-east-1 (2
 
 | Step                                | Tool      | Instance          | Time     | Compute cost |
 | ----------------------------------- | --------- | ----------------- | -------- | ------------ |
-| Align + sort                        | pbalign   | m7a.16xlarge      | 59 s     | $0.015       |
-| SNVs, indels, SVs                   | pbcall    | m7a.16xlarge      | 5:38 min | $0.081       |
+| Align + sort                        | pbalign   | m7a.16xlarge      | 50 s     | $0.014       |
+| SNVs, indels, SVs                   | pbcall    | m7a.16xlarge      | 5:29 min | $0.094       |
 | Small variants                      | pbdv      | g6.4xlarge (1 L4) | 3:39 min | $0.060       |
 | Assembly                            | pbhifiasm | m7a.16xlarge      | 3:56 min | $0.057       |
-| Contigs on GRCh38 + lift            | pbalign   | m7a.16xlarge      | 5:43 min | $0.083       |
-| SNVs, indels, SVs with the assembly | pbcall    | m7a.16xlarge      | 6:10 min | $0.089       |
+| Contigs on GRCh38 + lift            | pbalign   | m7a.16xlarge      | 4:06 min | $0.092       |
+| SNVs, indels, SVs with the assembly | pbcall    | m7a.16xlarge      | 5:57 min | $0.133       |
 
 **90 Gb**
 
 | Step                                | Tool      | Instance          | Time      | Compute cost |
 | ----------------------------------- | --------- | ----------------- | --------- | ------------ |
-| Align + sort                        | pbalign   | m7a.16xlarge      | 1:28 min  | $0.023       |
-| SNVs, indels, SVs                   | pbcall    | m7a.16xlarge      | 6:40 min  | $0.096       |
+| Align + sort                        | pbalign   | m7a.16xlarge      | 1:17 min  | $0.022       |
+| SNVs, indels, SVs                   | pbcall    | m7a.16xlarge      | 6:39 min  | $0.118       |
 | Small variants                      | pbdv      | g6.4xlarge (1 L4) | 4:27 min  | $0.077       |
 | Assembly                            | pbhifiasm | m7a.16xlarge      | 7:54 min  | $0.114       |
-| Contigs on GRCh38 + lift            | pbalign   | m7a.16xlarge      | 9:25 min  | $0.136       |
-| SNVs, indels, SVs with the assembly | pbcall    | m7a.16xlarge      | 6:50 min  | $0.099       |
+| Contigs on GRCh38 + lift            | pbalign   | m7a.16xlarge      | 7:41 min  | $0.171       |
+| SNVs, indels, SVs with the assembly | pbcall    | m7a.16xlarge      | 6:47 min  | $0.152       |
 
 
 **Per workflow** (the sum of its steps above; workflows as in [Accuracy](docs/accuracy.md))
 
 | Workflow                               | 60 Gb                 | 90 Gb                 |
 | -------------------------------------- | --------------------- | --------------------- |
-| A: pbalign → pbcall                    | 6:37 min, **$0.096**  | 8:08 min, **$0.119**  |
-| B: pbhifiasm → contigs + lift → pbcall | 15:49 min, **$0.229** | 24:09 min, **$0.349** |
-| C: pbalign → pbdv                      | 4:38 min, **$0.075**  | 5:55 min, **$0.100**  |
+| A: pbalign → pbcall                    | 6:19 min, **$0.108**  | 7:56 min, **$0.140**  |
+| B: pbhifiasm → contigs + lift → pbcall | 13:59 min, **$0.282** | 22:22 min, **$0.437** |
+| C: pbalign → pbdv                      | 4:29 min, **$0.074**  | 5:44 min, **$0.099**  |
 
 [Method](docs/method.md).
 
@@ -100,7 +100,7 @@ More truths, HG003 and all metrics: [Accuracy](docs/accuracy.md).
 | Variants | A: pbcall | B: assembly + lift + pbcall | C: pbdv |
 | -------- | --------- | --------------------------- | ------- |
 | SNP      | 99.738%   | **99.858%**                 | 99.616% |
-| INDEL    | 98.261%   | **98.411%**                 | 95.550% |
+| INDEL    | 98.262%   | **98.411%**                 | 95.549% |
 | SV       | 99.21%    | **99.59%**                  | –       |
 
 **90 Gb**
@@ -117,27 +117,27 @@ More truths, HG003 and all metrics: [Accuracy](docs/accuracy.md).
 - [Accuracy](docs/accuracy.md): all small-variant and SV results
 - [Reproduce](docs/reproduce.md): every file, version and command, and the checksums to compare with
 - [Method](docs/method.md): hardware, instances, runs
-- [Downloads](#downloads): release 20261201b
+- [Downloads](#downloads): release 20261204
 
 ## Downloads
 
-Release [20261201b](https://github.com/PacificBiosciences/pblab/releases/tag/20261201b) for Linux x86-64: pbalign,
+Release [20261204](https://github.com/PacificBiosciences/pblab/releases/tag/20261204) for Linux x86-64: pbalign,
 pbhifiasm, pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99. These are the builds that made the numbers on these pages
 ([Method](docs/method.md#versions)). pbcall (preview metrics) is not part of it.
 
 It needs glibc 2.17 or newer; pbdv on a GPU also needs an NVIDIA driver. What changed: [CHANGELOG](CHANGELOG.md).
 
 ```bash
-curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261201b/pblab-20261201b-linux-x86_64.tar.xz
-echo "011814d2e20ae4a1f961db5738bc1a91b706c9d75b5ed950ba86f5b5ef06671d  pblab-20261201b-linux-x86_64.tar.xz" | sha256sum -c
-tar -xJf pblab-20261201b-linux-x86_64.tar.xz
-export PATH=$PWD/pblab-20261201b-linux-x86_64/bin:$PATH
+curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261204/pblab-20261204-linux-x86_64.tar.xz
+echo "4c3ae604cf16849fc1fb360d9ac621c14ccf0efd946bd538dbffe18908e724ef  pblab-20261204-linux-x86_64.tar.xz" | sha256sum -c
+tar -xJf pblab-20261204-linux-x86_64.tar.xz
+export PATH=$PWD/pblab-20261204-linux-x86_64/bin:$PATH
 pbalign --version
 ```
 
 | File                                  | SHA-256                                                            |
 | ------------------------------------- | ------------------------------------------------------------------ |
-| `pblab-20261201b-linux-x86_64.tar.xz` | `011814d2e20ae4a1f961db5738bc1a91b706c9d75b5ed950ba86f5b5ef06671d` |
+| `pblab-20261204-linux-x86_64.tar.xz`  | `4c3ae604cf16849fc1fb360d9ac621c14ccf0efd946bd538dbffe18908e724ef` |
 
 Inside: `bin/`, `SHA256SUMS` of the binaries and `README.md` with the commits.
 

@@ -7,7 +7,7 @@ All numbers: HG002 (PacBio Revio, SPRQ-Nx chemistry, public data), 60 and 90 Gb 
 
 | Reads | Comparison                                        | Setup                       | Time     | Peak memory |
 | ----- | ------------------------------------------------- | --------------------------- | -------- | ----------- |
-| 60 Gb | pbcall VCF vs T2T-Q100 v1.1: bench, refine, ga4gh | 128 cores + SMT, 64 threads | **23 s** | 7 GiB       |
+| 60 Gb | pbcall VCF vs T2T-Q100 v1.1: bench, refine, ga4gh | 128 cores + SMT, 64 threads | **24 s** | 7 GiB       |
 | 90 Gb | pbcall VCF vs T2T-Q100 v1.1: bench, refine, ga4gh | 128 cores + SMT, 64 threads | **16 s** | 7 GiB       |
 
 
@@ -21,6 +21,6 @@ pbtruvari refine --reference $REF --regions tv/candidate.refine.bed --recount --
 pbtruvari ga4gh --input tv --output tv/ga4gh_with_refine --with-refine -j 64
 ```
 
-Download: release [20261201b](../README.md#downloads).
+Download: release [20261204](../README.md#downloads).
 
 [Back to the overview](../README.md)
