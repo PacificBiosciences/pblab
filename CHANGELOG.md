@@ -2,6 +2,18 @@
 
 The important changes of each pblab release, newest first. The commits of each build: [Method](docs/method.md#versions).
 
+## 20261210 (2026-12-10)
+
+- pbalign `--preset TRANSCRIPT` spliced RNA alignment overhaul (microexon rescue, terminal and duplicated exon recovery,
+  parallel BED loader, splice DP cache): 52.3 M WTC11 Kinnex FLNC reads in 1:43 min unsorted, 96.26% spliced reads with
+  all junctions in GENCODE v50 (~27–29× faster than pbmm2 and ~46–48× faster than minimap2).
+- pbalign HiFi read alignment and GRCh38 indexing are faster (60 Gb unsorted 18 s, 90 Gb unsorted 27 s, HIFI index 2.2 s),
+  adds `--haplotag` in one-step `align --assembly-index`, and speeds up `--preset SUBREAD`.
+- pbhappy fixes haploid query genotypes, makes `-f` optional, and skips VCF records with ploidy > 2 with a warning.
+- pbhifiasm (`3e6762c`) fixes graph, index, SIMD, and I/O edge cases (identical contigs).
+- pbsamoa (`d95c9dc`) fixes a BGZF reader teardown deadlock and reduces encoder queue memory/backpressure.
+- pbcall preview metrics (`1.19.0`, `076f971`): ~30% faster and ~40% less memory (60 Gb 1:23 min / 30 GiB, 90 Gb 1:34 min / 37 GiB) with higher SNP, indel, and SV accuracy on HG002 and HG003.
+
 ## 20261204 (2026-12-04)
 
 - pbalign aligns HiFi reads about 10% faster, contigs 20–50% faster and lifts about 15% faster, with the same accuracy.

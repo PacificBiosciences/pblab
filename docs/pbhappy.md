@@ -7,10 +7,10 @@ All numbers: HG002 (PacBio Revio, SPRQ-Nx chemistry, public data), 60 and 90 Gb 
 
 | Reads | Comparison                                              | Setup                            | Time      | Peak memory |
 | ----- | ------------------------------------------------------- | -------------------------------- | --------- | ----------- |
-| 60 Gb | pbcall VCF vs T2T-Q100 v1.1, 127 strata, vcfeval engine | 128 cores + SMT, `--threads 256` | **13 s**  | 27 GiB      |
+| 60 Gb | pbcall VCF vs T2T-Q100 v1.1, 127 strata, vcfeval engine | 128 cores + SMT, `--threads 256` | **14 s**  | 27 GiB      |
 | 90 Gb | pbcall VCF vs T2T-Q100 v1.1, 127 strata, vcfeval engine | 128 cores + SMT, `--threads 256` | **14 s**  | 27 GiB      |
-| 60 Gb | pbcall VCF vs GIAB v4.2.1, 127 strata, vcfeval engine   | 128 cores + SMT, `--threads 256` | **7.3 s** | 25 GiB      |
-| 90 Gb | pbcall VCF vs GIAB v4.2.1, 127 strata, vcfeval engine   | 128 cores + SMT, `--threads 256` | **8.1 s** | 24 GiB      |
+| 60 Gb | pbcall VCF vs GIAB v4.2.1, 127 strata, vcfeval engine   | 128 cores + SMT, `--threads 256` | **8.4 s** | 26 GiB      |
+| 90 Gb | pbcall VCF vs GIAB v4.2.1, 127 strata, vcfeval engine   | 128 cores + SMT, `--threads 256` | **8.7 s** | 26 GiB      |
 
 - pbhappy scored the small variants of these pages: [Accuracy](accuracy.md).
 - `q.vcf.gz` is the pbcall VCF, with its haploid chrX and chrY calls written as homozygous
@@ -22,6 +22,6 @@ pbhappy HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz q.vcf.gz --pass-only -r human_
     --stratification v2.0-GRCh38-stratifications.tsv --engine=vcfeval --threads 256 -o v421
 ```
 
-Download: release [20261204](../README.md#downloads).
+Download: release [20261210](../README.md#downloads).
 
 [Back to the overview](../README.md)

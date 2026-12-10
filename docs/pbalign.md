@@ -17,25 +17,25 @@ median ([Method](method.md)).
 
 | Preset | Time      | Peak memory | Index  |
 | ------ | --------- | ----------- | ------ |
-| HIFI   | **2.6 s** | 12 GiB      | 5.3 GB |
+| HIFI   | **2.2 s** | 11 GiB      | 5.3 GB |
 
 **60 Gb**
 
 | Format | Sorted      | Time     | Peak memory | Output  |
 | ------ | ----------- | -------- | ----------- | ------- |
-| BAM    | no          | **19 s** | 11 GiB      | 29.4 GB |
-| BAM    | yes, + BAI  | **25 s** | 61 GiB      | 28.9 GB |
-| CRAM   | no          | **19 s** | 22 GiB      | 8.5 GB  |
-| CRAM   | yes, + CRAI | **27 s** | 61 GiB      | 8.6 GB  |
+| BAM    | no          | **18 s** | 11 GiB      | 29.4 GB |
+| BAM    | yes, + BAI  | **25 s** | 59 GiB      | 28.9 GB |
+| CRAM   | no          | **18 s** | 22 GiB      | 8.5 GB  |
+| CRAM   | yes, + CRAI | **27 s** | 59 GiB      | 8.6 GB  |
 
 **90 Gb**
 
 | Format | Sorted      | Time     | Peak memory | Output  |
 | ------ | ----------- | -------- | ----------- | ------- |
-| BAM    | no          | **28 s** | 11 GiB      | 43.8 GB |
-| BAM    | yes, + BAI  | **36 s** | 77 GiB      | 43.2 GB |
+| BAM    | no          | **27 s** | 11 GiB      | 43.8 GB |
+| BAM    | yes, + BAI  | **37 s** | 78 GiB      | 43.2 GB |
 | CRAM   | no          | **28 s** | 23 GiB      | 12.6 GB |
-| CRAM   | yes, + CRAI | **39 s** | 77 GiB      | 12.8 GB |
+| CRAM   | yes, + CRAI | **40 s** | 78 GiB      | 12.8 GB |
 
 ### Cheapest
 
@@ -101,6 +101,64 @@ pbalign index -j 256 ref.fasta ref.pai
 pbalign align -j 256 ref.pai reads.fofn aligned.bam  # reads.fofn: the BAM or FASTQ files, one per line
 ```
 
+# Transcript Alignment
+
+Spliced alignment of full-length cDNA reads to the genome with `--preset TRANSCRIPT`.
+
+- Reads in the orientation of the transcript, as Iso-Seq and Kinnex FLNC reads are. Unoriented reads:
+  `--splice-strand both`.
+- Optional: the introns of an annotation with `--junc-bed` (BED12).
+- On full-length cDNA BAM alignment, `pbalign --preset TRANSCRIPT` runs ~27–29× faster than pbmm2 and ~46–48× faster than minimap2.
+
+## Human transcripts
+
+WTC11 cells, Kinnex full-length RNA, public PacBio Revio data: the FLNC reads of
+[day0-rep1](https://downloads.pacbcloud.com/public/dataset/Kinnex-bulk-2023-WTC11/day0-rep1/2-FLNC/), 52,349,087 reads.
+Reference: GRCh38 no-alt analysis set. Annotation: [GENCODE v50](https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/gencode.v50.primary_assembly.annotation.gtf.gz),
+primary assembly (md5 `289b91e5e95e8b0450d223246f10a12e`).
+
+### Accuracy
+
+The real-read measures of the spearfish paper scripts
+([spearfish-splice-paper-scripts](https://github.com/COMBINE-lab/spearfish-splice-paper-scripts) 28539c9,
+`eval/annot.py`), primary records:
+
+| Annotation | Reads mapped | Spliced reads | Junctions in GENCODE | Spliced reads with all junctions in GENCODE |
+| ---------- | ------------ | ------------- | -------------------- | ------------------------------------------- |
+| none       | 45,902,691   | 37,827,794    | 99.36%               | **95.89%**                                  |
+| GENCODE    | 45,902,691   | 37,855,807    | 99.41%               | **96.26%**                                  |
+
+The library holds spike-ins (Lexogen SIRV-Set 4). They are not in GRCh38 and stay unmapped.
+
+### Fastest
+
+Same setup as Fastest above: one AMD EPYC 9755 CPU, `-j 256`, one warmup run, then 3 timed runs per row, median.
+
+**Index of GRCh38** (once per reference)
+
+| Preset     | Time      | Peak memory | Index  |
+| ---------- | --------- | ----------- | ------ |
+| TRANSCRIPT | **5.0 s** | 16 GiB      | 7.3 GB |
+
+**52.3 M FLNC reads**
+
+| Annotation | Sorted     | Time         | CPU time | Peak memory | Output  |
+| ---------- | ---------- | ------------ | -------- | ----------- | ------- |
+| none       | no         | **1:43 min** | 2.9 h    | 50 GiB      | 57.8 GB |
+| none       | yes, + BAI | **1:55 min** | 3.1 h    | 123 GiB     | 39.5 GB |
+| GENCODE    | no         | **1:59 min** | 3.6 h    | 50 GiB      | 57.8 GB |
+| GENCODE    | yes, + BAI | **2:11 min** | 3.8 h    | 123 GiB     | 39.5 GB |
+
+```bash
+# introns of GENCODE as BED12, once (spearfish-splice-paper-scripts 28539c9, eval/gtf2bed12.py)
+python3 gtf2bed12.py <(zcat gencode.v50.primary_assembly.annotation.gtf.gz) > gencode.v50.bed12
+pbalign index -j 256 --preset TRANSCRIPT human_GRCh38_no_alt_analysis_set.fasta GRCh38.transcript.pai  # once
+pbalign align -j 256 --preset TRANSCRIPT --sort GRCh38.transcript.pai flnc.bam aligned.bam              # without --sort: unsorted
+pbalign align -j 256 --preset TRANSCRIPT --junc-bed gencode.v50.bed12 --sort GRCh38.transcript.pai flnc.bam aligned.bam
+# accuracy (eval/annot.py)
+samtools view -h aligned.bam | python3 annot.py gencode.v50.bed12 -
+```
+
 # Contig Alignment
 
 ## Human genome
@@ -119,7 +177,7 @@ The [pbhifiasm](pbhifiasm.md) contigs of the same HG002 read sets, one FASTA per
 
 | Preset | Time      | Peak memory | Index  |
 | ------ | --------- | ----------- | ------ |
-| CONTIG | **2.8 s** | 15 GiB      | 6.7 GB |
+| CONTIG | **3.0 s** | 14 GiB      | 6.7 GB |
 
 ### Fastest
 
@@ -127,40 +185,40 @@ Same setup as Fastest above.
 
 **60 Gb**
 
-| Haplotype | Format | Sorted      | Time         | Peak memory | Output  |
-| --------- | ------ | ----------- | ------------ | ----------- | ------- |
-| hap1      | BAM    | no          | **26 s**     | 72 GiB      | 0.99 GB |
-| hap1      | BAM    | yes, + BAI  | **27 s**     | 85 GiB      | 0.99 GB |
-| hap1      | CRAM   | no          | **28 s**     | 75 GiB      | 0.20 GB |
-| hap1      | CRAM   | yes, + CRAI | **28 s**     | 85 GiB      | 0.20 GB |
-| hap2      | BAM    | no          | **34 s**     | 69 GiB      | 0.94 GB |
-| hap2      | BAM    | yes, + BAI  | **34 s**     | 79 GiB      | 0.94 GB |
-| hap2      | CRAM   | no          | **34 s**     | 74 GiB      | 0.18 GB |
-| hap2      | CRAM   | yes, + CRAI | **35 s**     | 77 GiB      | 0.18 GB |
+| Haplotype | Format | Sorted      | Time     | Peak memory | Output  |
+| --------- | ------ | ----------- | -------- | ----------- | ------- |
+| hap1      | BAM    | no          | **28 s** | 77 GiB      | 1.0 GB  |
+| hap1      | BAM    | yes, + BAI  | **29 s** | 81 GiB      | 1.0 GB  |
+| hap1      | CRAM   | no          | **29 s** | 75 GiB      | 0.2 GB  |
+| hap1      | CRAM   | yes, + CRAI | **28 s** | 85 GiB      | 0.2 GB  |
+| hap2      | BAM    | no          | **34 s** | 69 GiB      | 0.9 GB  |
+| hap2      | BAM    | yes, + BAI  | **34 s** | 76 GiB      | 0.9 GB  |
+| hap2      | CRAM   | no          | **34 s** | 70 GiB      | 0.2 GB  |
+| hap2      | CRAM   | yes, + CRAI | **36 s** | 77 GiB      | 0.2 GB  |
 
 **90 Gb**
 
 | Haplotype | Format | Sorted      | Time         | Peak memory | Output  |
 | --------- | ------ | ----------- | ------------ | ----------- | ------- |
-| hap1      | BAM    | no          | **1:57 min** | 116 GiB     | 1.18 GB |
-| hap1      | BAM    | yes, + BAI  | **1:57 min** | 119 GiB     | 1.18 GB |
-| hap1      | CRAM   | no          | **2:03 min** | 117 GiB     | 0.38 GB |
-| hap1      | CRAM   | yes, + CRAI | **2:03 min** | 114 GiB     | 0.38 GB |
-| hap2      | BAM    | no          | **1:08 min** | 112 GiB     | 1.11 GB |
-| hap2      | BAM    | yes, + BAI  | **1:08 min** | 113 GiB     | 1.11 GB |
-| hap2      | CRAM   | no          | **1:12 min** | 111 GiB     | 0.34 GB |
-| hap2      | CRAM   | yes, + CRAI | **1:11 min** | 111 GiB     | 0.34 GB |
+| hap1      | BAM    | no          | **2:04 min** | 117 GiB     | 1.2 GB  |
+| hap1      | BAM    | yes, + BAI  | **2:03 min** | 119 GiB     | 1.2 GB  |
+| hap1      | CRAM   | no          | **2:08 min** | 117 GiB     | 0.4 GB  |
+| hap1      | CRAM   | yes, + CRAI | **2:09 min** | 114 GiB     | 0.4 GB  |
+| hap2      | BAM    | no          | **1:09 min** | 110 GiB     | 1.1 GB  |
+| hap2      | BAM    | yes, + BAI  | **1:10 min** | 113 GiB     | 1.1 GB  |
+| hap2      | CRAM   | no          | **1:13 min** | 112 GiB     | 0.3 GB  |
+| hap2      | CRAM   | yes, + CRAI | **1:14 min** | 111 GiB     | 0.3 GB  |
 
 ### Cheapest
 
-AWS EC2 m7a.16xlarge spot instance (64 cores, 256 GiB, `-j 64`, `--max-memory 64G`), sorted BAM, us-east-1b, 2026-12-03,
-spot price $1.3401/h. This is the instance of the assembly route; it then runs the lift and
+AWS EC2 m7a.16xlarge spot instance (64 cores, 256 GiB, `-j 64`, `--max-memory 64G`), sorted BAM, us-east-1a, 2026-12-11,
+spot price $1.1042/h. This is the instance of the assembly route; it then runs the lift and
 [pbcall](pbcall.md#with-the-assembly-and-the-lift). Compute cost in bold, peak memory after the comma.
 
 | Step | 60 Gb                         | 90 Gb                          |
 | ---- | ----------------------------- | ------------------------------ |
-| hap1 | 48 s (**$0.018**), 65 GiB     | 2:54 min (**$0.065**), 106 GiB |
-| hap2 | 59 s (**$0.022**), 69 GiB     | 1:38 min (**$0.036**), 108 GiB |
+| hap1 | 45 s (**$0.014**), 64 GiB     | 2:51 min (**$0.053**), 104 GiB |
+| hap2 | 58 s (**$0.018**), 68 GiB     | 1:37 min (**$0.030**), 108 GiB |
 
 ```bash
 pbalign index -j 256 --preset CONTIG human_GRCh38_no_alt_analysis_set.fasta GRCh38.contig.pai  # once
@@ -188,10 +246,10 @@ Same setup as Fastest above.
 
 | Reads | Step                   | Time         | Peak memory | Output   |
 | ----- | ---------------------- | ------------ | ----------- | -------- |
-| 60 Gb | Index of hap1 + hap2   | **3.9 s**    | 26 GiB      | 11.35 GB |
-| 60 Gb | Lift, sorted BAM + BAI | **1:06 min** | 75 GiB      | 28.89 GB |
-| 90 Gb | Index of hap1 + hap2   | **4.1 s**    | 25 GiB      | 11.43 GB |
-| 90 Gb | Lift, sorted BAM + BAI | **1:28 min** | 92 GiB      | 43.22 GB |
+| 60 Gb | Index of hap1 + hap2   | **3.9 s**    | 26 GiB      | 11.3 GB  |
+| 60 Gb | Lift, sorted BAM + BAI | **1:06 min** | 74 GiB      | 28.9 GB  |
+| 90 Gb | Index of hap1 + hap2   | **4.1 s**    | 26 GiB      | 11.4 GB  |
+| 90 Gb | Lift, sorted BAM + BAI | **1:29 min** | 91 GiB      | 43.2 GB  |
 
 ### Cheapest
 
@@ -199,8 +257,8 @@ The same instances as the contigs above, one step after the other. Compute cost 
 
 | Step                   | 60 Gb                         | 90 Gb                         |
 | ---------------------- | ----------------------------- | ----------------------------- |
-| Index of hap1 + hap2   | 13 s (**$0.005**), 21 GiB     | 12 s (**$0.005**), 20 GiB     |
-| Lift, sorted BAM + BAI | 2:06 min (**$0.047**), 61 GiB | 2:56 min (**$0.066**), 63 GiB |
+| Index of hap1 + hap2   | 12 s (**$0.004**), 21 GiB     | 12 s (**$0.004**), 20 GiB     |
+| Lift, sorted BAM + BAI | 2:07 min (**$0.039**), 63 GiB | 2:47 min (**$0.051**), 71 GiB |
 
 All steps, with pbcall after the lift: [pbcall](pbcall.md#with-the-assembly-and-the-lift).
 
@@ -210,6 +268,6 @@ pbalign index -j 256 contigs.fa contigs.pai
 pbalign align -j 256 --sort --assembly-index contigs.pai --assembly-bam hap1.bam,hap2.bam GRCh38.pai reads.bam lifted.bam
 ```
 
-Download: release [20261204](../README.md#downloads).
+Download: release [20261210](../README.md#downloads).
 
 [Back to the overview](../README.md)

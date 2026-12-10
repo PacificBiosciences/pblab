@@ -33,8 +33,8 @@ In a new shell, set the two variables again: `cd pblab && export PBLAB=$PWD PATH
 
 | Tool                                                  | Version           | Where                                                                                                                                                                                                                                                  |
 | ----------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.3.99           | release [20261204](https://github.com/PacificBiosciences/pblab/releases/tag/20261204): `pblab-20261204-linux-x86_64.tar.xz`, sha256 `4c3ae604cf16849fc1fb360d9ac621c14ccf0efd946bd538dbffe18908e724ef`; the commits in [Method](method.md#versions) |
-| pbcall                                                | 1.18.2 (4b2f1e9)  | preview metrics, not part of the release; its panel is built in                                                                                                                                                                                        |
+| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.3.99           | release [20261210](https://github.com/PacificBiosciences/pblab/releases/tag/20261210): `pblab-20261210-linux-x86_64.tar.xz`, sha256 `e1656cf425afc87fa10609f7485d13553cf599f6b584e96cfa97f7a779c9d623`; the commits in [Method](method.md#versions) |
+| pbcall                                                | 1.19.0 (076f971)  | preview metrics, not part of the release; its panel is built in                                                                                                                                                                                        |
 | bcftools                                              | 1.23              | GitHub release `samtools/bcftools`, built from source (`--write-index` needs 1.18 or newer)                                                                                                                                                            |
 | bedtools                                              | v2.31.0           | GitHub release `arq5x/bedtools2`: `bedtools.static`; for the A-or-B-only check                                                                                                                                                                         |
 | aardvark                                              | v1.2.0            | `https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz`, sha256 `b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0`                                                   |
@@ -43,14 +43,14 @@ In a new shell, set the two variables again: `cd pblab && export PBLAB=$PWD PATH
 ```bash
 cd $PBLAB
 # the pblab tools
-curl -fLO https://github.com/PacificBiosciences/pblab/releases/download/20261204/pblab-20261204-linux-x86_64.tar.xz
-echo "4c3ae604cf16849fc1fb360d9ac621c14ccf0efd946bd538dbffe18908e724ef  pblab-20261204-linux-x86_64.tar.xz" | sha256sum -c
-tar -xJf pblab-20261204-linux-x86_64.tar.xz -C bin --strip-components=2 pblab-20261204-linux-x86_64/bin
+curl -fLO https://github.com/PacificBiosciences/pblab/releases/download/20261210/pblab-20261210-linux-x86_64.tar.xz
+echo "e1656cf425afc87fa10609f7485d13553cf599f6b584e96cfa97f7a779c9d623  pblab-20261210-linux-x86_64.tar.xz" | sha256sum -c
+tar -xJf pblab-20261210-linux-x86_64.tar.xz -C bin --strip-components=2 pblab-20261210-linux-x86_64/bin
 # aardvark
 curl -fLO https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
 echo "b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0  aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c
 tar -xzf aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz -C bin --strip-components=1 aardvark-v1.2.0-x86_64-unknown-linux-gnu/aardvark
-rm pblab-20261204-linux-x86_64.tar.xz aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
+rm pblab-20261210-linux-x86_64.tar.xz aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
 # bedtools: the static binary of its GitHub release
 curl -fL -o bin/bedtools https://github.com/arq5x/bedtools2/releases/download/v2.31.0/bedtools.static
 echo "3f9fad3cc3cf48d3471b272c0ef5525db14f00790ed938e933ce3cf6f9111623  bin/bedtools" | sha256sum -c && chmod +x bin/bedtools

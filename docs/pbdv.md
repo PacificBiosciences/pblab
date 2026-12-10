@@ -11,8 +11,8 @@ One AMD EPYC 9755 CPU, 128 cores + SMT, one RTX PRO 6000, `-j 128`.
 
 | Reads | pbdv time | Peak memory |
 | ----- | --------- | ----------- |
-| 60 Gb | **31 s**  | 83 GiB      |
-| 90 Gb | **36 s**  | 102 GiB     |
+| 60 Gb | **32 s**  | 87 GiB      |
+| 90 Gb | **36 s**  | 101 GiB     |
 
 ## Cheapest
 
@@ -36,6 +36,6 @@ pbdv run --device gpu --gpu-id 0 -j 128 --ref human_GRCh38_no_alt_analysis_set.f
     --output-vcf small.vcf --output-gvcf small.g.vcf aligned.bam
 ```
 
-Download: release [20261204](../README.md#downloads).
+Download: release [20261210](../README.md#downloads).
 
 [Back to the overview](../README.md)

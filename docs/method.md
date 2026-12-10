@@ -49,18 +49,18 @@ pbcall with the assembly) ran on one instance, one after the other.
 
 ## Versions
 
-Measured 2026-11-25 to 2026-12-03 (each table gives its date). Release [20261204](../README.md#downloads) ships these builds:
+Measured 2026-12-10 to 2026-12-11 (pbalign HiFi Cheapest: 2026-12-03; pbhifiasm and pbdv Cheapest: 2026-11-30; each table gives its date). Release [20261210](../README.md#downloads) ships these builds:
 
 | Tool      | Commit  | Note                                                                                                               |
 | --------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| pbalign   | 7e60d30 |                                                                                                                    |
-| pbhifiasm | 4b430f4 | the CPU build, with mimalloc v3; the times are of a6e1e49 and 0de7573 (the same contigs; the later commits change only documents) |
+| pbalign   | ef4d30c |                                                                                                                    |
+| pbhifiasm | 3e6762c | the CPU build, with mimalloc v3; gives the same contigs as 20261204                                                |
 | pbdv      | 0ecfbaf | Cheapest ran 524b26f (the same VCF; the later commits change the help and small hosts)                              |
-| pbhappy   | 93a12a4 | reads IUPAC codes in the reference as N                                                                            |
+| pbhappy   | 91377bb | reads IUPAC codes in the reference as N                                                                            |
 | pbtruvari | c20eb62 |                                                                                                                    |
-| pbsamoa   | 5aae64a |                                                                                                                    |
-| pbcall    | 4b2f1e9 | preview metrics, not part of the release; version 1.18.2 and later; CPU only; its panel (221 samples, without HG002, HG003, HG004) is built in |
+| pbsamoa   | d95c9dc |                                                                                                                    |
+| pbcall    | 076f971 | preview metrics, not part of the release; version 1.19.0; CPU only; its panel (221 samples, without HG002, HG003, HG004) is built in |
 
-pbcall reports version 1.18.2, the other tools 26.3.99. Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#2-software)).
+pbcall reports version 1.19.0, the other tools 26.3.99. Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#2-software)).
 
 [Back to the overview](../README.md)
