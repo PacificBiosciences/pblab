@@ -39,7 +39,7 @@ Time per genome on one AMD EPYC 9755 CPU (128 cores + SMT, 256 vCPU). pbdv also 
 | [pbcall](docs/pbcall.md)       | SNV, indel and SV calling   | preview      | **1:23 min** | **1:34 min** |
 | [pbdv](docs/pbdv.md)           | Small-variant calling       | preview      | **32 s**     | **36 s**     |
 | [pbhappy](docs/pbhappy.md)     | Small-variant benchmarking  | preview      | **14 s**     | **14 s**     |
-| [pbtruvari](docs/pbtruvari.md) | SV benchmarking             | preview      | **24 s**     | **27 s**     |
+| [pbtruvari](docs/pbtruvari.md) | SV benchmarking             | preview      | seconds      | seconds      |
 
 ## Cheapest
 
