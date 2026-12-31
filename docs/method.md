@@ -49,7 +49,7 @@ pbcall with the assembly) ran on one instance, one after the other.
 
 ## Versions
 
-Fastest and Accuracy: measured 2026-12-30; Cheapest: 2026-12-31. Release [20261230](../README.md#downloads) ships these builds:
+Fastest and Accuracy: measured 2026-12-30; Cheapest: 2026-12-31. Release [20261231](../README.md#downloads) ships these builds:
 
 | Tool      | Version | Commit  | Note                                                                                                                 |
 | --------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------- |

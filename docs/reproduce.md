@@ -32,7 +32,7 @@ In a new shell, set the two variables again: `cd pblab && export PBLAB=$PWD PATH
 
 | Tool                                                  | Version                                         | Where                                                                                                                                                                                                                                               |
 | ----------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.4.99, 26.3.99 ([Method](method.md#versions)) | release [20261230](https://github.com/PacificBiosciences/pblab/releases/tag/20261230): `pblab-20261230-linux-x86_64.tar.xz`, sha256 `1a227d17b0224319a48e750c46eed0ebccd4fa1d23673d556de222bcccb5cd7e`; the commits in [Method](method.md#versions) |
+| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.4.99, 26.3.99 ([Method](method.md#versions)) | release [20261231](https://github.com/PacificBiosciences/pblab/releases/tag/20261231): `pblab-20261231-linux-x86_64.tar.xz`, sha256 `1492d20b06a800e3790f32e34bcaf92031ba0c6c254677ed52d56f76709cb58d`; the commits in [Method](method.md#versions) |
 | pbcall                                                | 26.4.1 (4ad02c0)                                | preview metrics, not part of the release; its panel is built in                                                                                                                                                                                     |
 | bcftools                                              | 1.23                                            | GitHub release `samtools/bcftools`, built from source (`--write-index` needs 1.18 or newer)                                                                                                                                                         |
 | aardvark                                              | v1.2.0                                          | `https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz`, sha256 `b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0`                                                |
@@ -41,14 +41,14 @@ In a new shell, set the two variables again: `cd pblab && export PBLAB=$PWD PATH
 ```bash
 cd $PBLAB
 # the pblab tools
-curl -fLO https://github.com/PacificBiosciences/pblab/releases/download/20261230/pblab-20261230-linux-x86_64.tar.xz
-echo "1a227d17b0224319a48e750c46eed0ebccd4fa1d23673d556de222bcccb5cd7e  pblab-20261230-linux-x86_64.tar.xz" | sha256sum -c
-tar -xJf pblab-20261230-linux-x86_64.tar.xz -C bin --strip-components=2 pblab-20261230-linux-x86_64/bin
+curl -fLO https://github.com/PacificBiosciences/pblab/releases/download/20261231/pblab-20261231-linux-x86_64.tar.xz
+echo "1492d20b06a800e3790f32e34bcaf92031ba0c6c254677ed52d56f76709cb58d  pblab-20261231-linux-x86_64.tar.xz" | sha256sum -c
+tar -xJf pblab-20261231-linux-x86_64.tar.xz -C bin --strip-components=2 pblab-20261231-linux-x86_64/bin
 # aardvark
 curl -fLO https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
 echo "b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0  aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c
 tar -xzf aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz -C bin --strip-components=1 aardvark-v1.2.0-x86_64-unknown-linux-gnu/aardvark
-rm pblab-20261230-linux-x86_64.tar.xz aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
+rm pblab-20261231-linux-x86_64.tar.xz aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
 # samtools, bcftools, bgzip and tabix: their GitHub releases have sources only; the build needs gcc, make and zlib
 mkdir -p src && cd src
 for t in htslib samtools bcftools; do curl -fLO https://github.com/samtools/$t/releases/download/1.23/$t-1.23.tar.bz2; done

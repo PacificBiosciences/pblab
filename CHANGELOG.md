@@ -2,6 +2,11 @@
 
 The important changes of each pblab release, newest first. The commits of each build: [Method](docs/method.md#versions).
 
+## 20261231 (2026-12-31)
+
+- The same programs as 20261230. `THIRD-PARTY/` now also has the license texts of small libraries that were missing in its
+  list.
+
 ## 20261230 (2026-12-31)
 
 - pbalign is faster for HiFi reads, contigs and the lift. The GRCh38 index is 45% smaller; make it again with

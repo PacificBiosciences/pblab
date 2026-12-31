@@ -17,7 +17,7 @@ Fast tools for PacBio HiFi data, built to work together:
 - **pbhappy** and **pbtruvari** score calls against truth sets
 - **pbcall** calls SNVs, indels and SVs (preview metrics, not part of the release)
 
-[Download](#downloads) release 20261230.
+[Download](#downloads) release 20261231.
 
 The human numbers are for HG002: PacBio Revio, SPRQ-Nx chemistry, public data, 60 and 90 Gb of HiFi reads, GRCh38.
 [Accuracy](docs/accuracy.md) adds HG003, the father of HG002. [pbalign](docs/pbalign.md#other-genomes) adds seven more
@@ -117,27 +117,27 @@ HG003 and all metrics: [Accuracy](docs/accuracy.md).
 - [Accuracy](docs/accuracy.md): all small-variant and SV results
 - [Reproduce](docs/reproduce.md): every file, version and command, and the checksums to compare with
 - [Method](docs/method.md): hardware, instances, runs
-- [Downloads](#downloads): release 20261230
+- [Downloads](#downloads): release 20261231
 
 ## Downloads
 
-Release [20261230](https://github.com/PacificBiosciences/pblab/releases/tag/20261230) for Linux x86-64: pbalign and
+Release [20261231](https://github.com/PacificBiosciences/pblab/releases/tag/20261231) for Linux x86-64: pbalign and
 pbhifiasm 26.4.99, and pbdv, pbhappy, pbtruvari and pbsamoa 26.3.99. These builds made the numbers on these pages
 ([Method](docs/method.md#versions)). pbcall (preview metrics) is not part of it.
 
 It needs glibc 2.17 or newer; pbdv on a GPU also needs an NVIDIA driver. What changed: [CHANGELOG](CHANGELOG.md).
 
 ```bash
-curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261230/pblab-20261230-linux-x86_64.tar.xz
-echo "1a227d17b0224319a48e750c46eed0ebccd4fa1d23673d556de222bcccb5cd7e  pblab-20261230-linux-x86_64.tar.xz" | sha256sum -c
-tar -xJf pblab-20261230-linux-x86_64.tar.xz
-export PATH=$PWD/pblab-20261230-linux-x86_64/bin:$PATH
+curl -LO https://github.com/PacificBiosciences/pblab/releases/download/20261231/pblab-20261231-linux-x86_64.tar.xz
+echo "1492d20b06a800e3790f32e34bcaf92031ba0c6c254677ed52d56f76709cb58d  pblab-20261231-linux-x86_64.tar.xz" | sha256sum -c
+tar -xJf pblab-20261231-linux-x86_64.tar.xz
+export PATH=$PWD/pblab-20261231-linux-x86_64/bin:$PATH
 pbalign --version
 ```
 
 | File                                 | SHA-256                                                            |
 | ------------------------------------ | ------------------------------------------------------------------ |
-| `pblab-20261230-linux-x86_64.tar.xz` | `1a227d17b0224319a48e750c46eed0ebccd4fa1d23673d556de222bcccb5cd7e` |
+| `pblab-20261231-linux-x86_64.tar.xz` | `1492d20b06a800e3790f32e34bcaf92031ba0c6c254677ed52d56f76709cb58d` |
 
 Inside: `bin/`, `SHA256SUMS` of the binaries and `README.md` with the commits.
 

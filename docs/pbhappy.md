@@ -20,6 +20,6 @@ pbhappy HG002_GRCh38_v5.0q_smvar.vcf.gz q.vcf.gz --pass-only -r human_GRCh38_no_
     --engine=vcfeval --star-as-ref --gender male --threads 256 -o v50q
 ```
 
-Download: release [20261230](../README.md#downloads).
+Download: release [20261231](../README.md#downloads).
 
 [Back to the overview](../README.md)
