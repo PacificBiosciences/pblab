@@ -13,8 +13,7 @@ pblab/
 ├── bin/                 the pblab tools, aardvark
 ├── ref/                 GRCh38 (FASTA, .fai), the pbalign indexes
 ├── truth/
-│   ├── giab/            GIAB v4.2.1 small variants of HG002 and HG003
-│   ├── q100/            T2T-Q100 small variants and SVs of HG002
+│   ├── giab/            GIAB: v5.0q small variants and SVs of HG002, v4.2.1 small variants of HG003
 │   └── strata/          GIAB stratifications v2.0
 ├── reads/               the two HiFi read files and the read sets made from them
 └── runs/<set>/          one folder per read set: alignments, assembly, VCFs
@@ -23,7 +22,7 @@ pblab/
 
 ```bash
 mkdir -p pblab && cd pblab
-mkdir -p bin ref truth/giab truth/q100 truth/strata reads runs
+mkdir -p bin ref truth/giab truth/strata reads runs
 export PBLAB=$PWD PATH=$PWD/bin:$PATH
 ```
 
@@ -31,29 +30,25 @@ In a new shell, set the two variables again: `cd pblab && export PBLAB=$PWD PATH
 
 ## 2. Software
 
-| Tool                                                  | Version           | Where                                                                                                                                                                                                                                                  |
-| ----------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.3.99           | release [20261210](https://github.com/PacificBiosciences/pblab/releases/tag/20261210): `pblab-20261210-linux-x86_64.tar.xz`, sha256 `e1656cf425afc87fa10609f7485d13553cf599f6b584e96cfa97f7a779c9d623`; the commits in [Method](method.md#versions) |
-| pbcall                                                | 1.19.0 (076f971)  | preview metrics, not part of the release; its panel is built in                                                                                                                                                                                        |
-| bcftools                                              | 1.23              | GitHub release `samtools/bcftools`, built from source (`--write-index` needs 1.18 or newer)                                                                                                                                                            |
-| bedtools                                              | v2.31.0           | GitHub release `arq5x/bedtools2`: `bedtools.static`; for the A-or-B-only check                                                                                                                                                                         |
-| aardvark                                              | v1.2.0            | `https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz`, sha256 `b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0`                                                   |
-| samtools, bgzip, tabix                                | 1.23              | GitHub releases `samtools/samtools` and `samtools/htslib`, built from source; for the data steps and checks                                                                                                                                            |
+| Tool                                                  | Version                                         | Where                                                                                                                                                                                                                                               |
+| ----------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pbalign, pbhifiasm, pbdv, pbhappy, pbtruvari, pbsamoa | 26.4.99, 26.3.99 ([Method](method.md#versions)) | release [20261230](https://github.com/PacificBiosciences/pblab/releases/tag/20261230): `pblab-20261230-linux-x86_64.tar.xz`, sha256 `1a227d17b0224319a48e750c46eed0ebccd4fa1d23673d556de222bcccb5cd7e`; the commits in [Method](method.md#versions) |
+| pbcall                                                | 26.4.1 (4ad02c0)                                | preview metrics, not part of the release; its panel is built in                                                                                                                                                                                     |
+| bcftools                                              | 1.23                                            | GitHub release `samtools/bcftools`, built from source (`--write-index` needs 1.18 or newer)                                                                                                                                                         |
+| aardvark                                              | v1.2.0                                          | `https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz`, sha256 `b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0`                                                |
+| samtools, bgzip, tabix                                | 1.23                                            | GitHub releases `samtools/samtools` and `samtools/htslib`, built from source; for the data steps and checks                                                                                                                                         |
 
 ```bash
 cd $PBLAB
 # the pblab tools
-curl -fLO https://github.com/PacificBiosciences/pblab/releases/download/20261210/pblab-20261210-linux-x86_64.tar.xz
-echo "e1656cf425afc87fa10609f7485d13553cf599f6b584e96cfa97f7a779c9d623  pblab-20261210-linux-x86_64.tar.xz" | sha256sum -c
-tar -xJf pblab-20261210-linux-x86_64.tar.xz -C bin --strip-components=2 pblab-20261210-linux-x86_64/bin
+curl -fLO https://github.com/PacificBiosciences/pblab/releases/download/20261230/pblab-20261230-linux-x86_64.tar.xz
+echo "1a227d17b0224319a48e750c46eed0ebccd4fa1d23673d556de222bcccb5cd7e  pblab-20261230-linux-x86_64.tar.xz" | sha256sum -c
+tar -xJf pblab-20261230-linux-x86_64.tar.xz -C bin --strip-components=2 pblab-20261230-linux-x86_64/bin
 # aardvark
 curl -fLO https://github.com/PacificBiosciences/aardvark/releases/download/v1.2.0/aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
 echo "b6707c8e89214f1d032269ccdf1163eb8a0edd47229696898dfa1ec1aa7c69d0  aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c
 tar -xzf aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz -C bin --strip-components=1 aardvark-v1.2.0-x86_64-unknown-linux-gnu/aardvark
-rm pblab-20261210-linux-x86_64.tar.xz aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
-# bedtools: the static binary of its GitHub release
-curl -fL -o bin/bedtools https://github.com/arq5x/bedtools2/releases/download/v2.31.0/bedtools.static
-echo "3f9fad3cc3cf48d3471b272c0ef5525db14f00790ed938e933ce3cf6f9111623  bin/bedtools" | sha256sum -c && chmod +x bin/bedtools
+rm pblab-20261230-linux-x86_64.tar.xz aardvark-v1.2.0-x86_64-unknown-linux-gnu.tar.gz
 # samtools, bcftools, bgzip and tabix: their GitHub releases have sources only; the build needs gcc, make and zlib
 mkdir -p src && cd src
 for t in htslib samtools bcftools; do curl -fLO https://github.com/samtools/$t/releases/download/1.23/$t-1.23.tar.bz2; done
@@ -74,20 +69,16 @@ pbcall is a preview and not part of the release: put `pbcall` into `bin/`. Its p
 
 ## 3. Data
 
-| File                      | Where                                                                                                                                                                                                                                       | Checksum                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| HG002 HiFi reads          | `https://downloads.pacbcloud.com/public/2026Q2/HG002-SPRQ-Nx/Use1/hifi_reads/m84031_260504_231011_s1.hifi_reads.bc2002.bam`                                                                                                                 | md5 `0a4a60c45f1409872a6351a14354ca75` (8,907,432 reads, 144,621,006,554 bases)        |
-| HG002 read index          | same URL + `.pbi`                                                                                                                                                                                                                           | md5 `f901a5b5d5e12ddc72c0d4ccc1db4bea`                                                 |
-| GRCh38                    | `https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz`                                                                 | md5 `a08035b6a6e31780e96a34008ff21bd6`                                                 |
-| HG002 GIAB small variants | `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh38/`: `HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz` (+ `.tbi`), `HG002_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed`     | VCF md5 `dc750b3807d4af1f7ffec852e9c2f771`; BED md5 `97265e922a97c69a0391cf3f92a89b8b` |
-| HG003 HiFi reads          | `https://downloads.pacbcloud.com/public/revio/2024Q4/WGS/GIAB_trio/HG003/m84039_241002_000337_s3.hifi_reads.bc2020.bam`                                                                                                                     | md5 `f53c07efc4d95449ec003fadf3527dd7` (7,790,978 reads, 109,773,789,328 bases)        |
-| HG003 read index          | same URL + `.pbi`                                                                                                                                                                                                                           | md5 `bf09ef672e09c1c893f02894c5ef5a8e`                                                 |
-| HG003 GIAB small variants | `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG003_NA24149_father/NISTv4.2.1/GRCh38/`: `HG003_GRCh38_1_22_v4.2.1_benchmark.vcf.gz` (+ `.tbi`), `HG003_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed`  | VCF md5 `ea98d8b9de762e050e34666462bf3452`; BED md5 `26f7a0a353c653e4e2979654586110b1` |
-| GIAB stratifications v2.0 | `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v2.0/GRCh38/`: `v2.0-GRCh38-stratifications.tsv` and the 127 BEDs it lists, in their subdirectories                                                | TSV md5 `d698d9333c74207ac141ff272679d402`                                             |
-| T2T-Q100 small variants   | `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/analysis/NIST_HG002_DraftBenchmark_defrabbV0.019-20241113/`: `GRCh38_HG2-T2TQ100-V1.1_smvar.vcf.gz` (+ `.tbi`), `GRCh38_HG2-T2TQ100-V1.1_smvar.benchmark.bed` | VCF md5 `a77065ecb99ece71939be763d7811209`; BED md5 `77a7f0b49d8bbbab16d346cf1a086ba4` |
-| SV truth                  | `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/analysis/NIST_HG002_DraftBenchmark_defrabbV0.019-20241113/`: `GRCh38_HG2-T2TQ100-V1.1_stvar.vcf.gz` (+ `.tbi`), `GRCh38_HG2-T2TQ100-V1.1_stvar.benchmark.bed` | VCF md5 `bdaf852698e58dcedcd4b6552d7ab47a`; BED md5 `2ea7eb62a5c7a31d7d4163d8966d07f2` |
-
-Use the SV truth of draft V0.019: the later draft V0.020 has the same file names and other content.
+| File                      | Where                                                                                                                                                                                                                                                                                                             | Checksum                                                                                                                                                                                            |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HG002 HiFi reads          | `https://downloads.pacbcloud.com/public/2026Q2/HG002-SPRQ-Nx/Use1/hifi_reads/m84031_260504_231011_s1.hifi_reads.bc2002.bam`                                                                                                                                                                                       | md5 `0a4a60c45f1409872a6351a14354ca75` (8,907,432 reads, 144,621,006,554 bases)                                                                                                                     |
+| HG002 read index          | same URL + `.pbi`                                                                                                                                                                                                                                                                                                 | md5 `f901a5b5d5e12ddc72c0d4ccc1db4bea`                                                                                                                                                              |
+| GRCh38                    | `https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz`                                                                                                                                       | md5 `a08035b6a6e31780e96a34008ff21bd6`                                                                                                                                                              |
+| HG003 HiFi reads          | `https://downloads.pacbcloud.com/public/revio/2024Q4/WGS/GIAB_trio/HG003/m84039_241002_000337_s3.hifi_reads.bc2020.bam`                                                                                                                                                                                           | md5 `f53c07efc4d95449ec003fadf3527dd7` (7,790,978 reads, 109,773,789,328 bases)                                                                                                                     |
+| HG003 read index          | same URL + `.pbi`                                                                                                                                                                                                                                                                                                 | md5 `bf09ef672e09c1c893f02894c5ef5a8e`                                                                                                                                                              |
+| HG003 GIAB small variants | `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG003_NA24149_father/NISTv4.2.1/GRCh38/`: `HG003_GRCh38_1_22_v4.2.1_benchmark.vcf.gz` (+ `.tbi`), `HG003_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed`                                                                        | VCF md5 `ea98d8b9de762e050e34666462bf3452`; BED md5 `26f7a0a353c653e4e2979654586110b1`                                                                                                              |
+| GIAB stratifications v2.0 | `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v2.0/GRCh38/`: `v2.0-GRCh38-stratifications.tsv` and the 127 BEDs it lists, in their subdirectories                                                                                                                      | TSV md5 `d698d9333c74207ac141ff272679d402`                                                                                                                                                          |
+| HG002 GIAB v5.0q          | `https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/`: `HG002_GRCh38_v5.0q_smvar.vcf.gz` (+ `.tbi`), `HG002_GRCh38_v5.0q_smvar.benchmark.bed` (small variants), `HG002_GRCh38_v5.0q_stvar.vcf.gz` (+ `.tbi`), `HG002_GRCh38_v5.0q_stvar.benchmark.bed` (SVs) | small variants: VCF md5 `c71acc71069bf7cd7f51eb8fb0c1a1ab`; BED md5 `3366858af85875cbb3c579412ffa4c56`; SVs: VCF md5 `34dbeeac5eb3fc09e94c5cb8cfe9e24f`; BED md5 `55fc11c80ff376c0a8da99d0c69004f3` |
 
 Download all files (about 125 GB; the two read files are 71 and 51 GB). A file that is already there is not
 downloaded again:
@@ -103,15 +94,12 @@ for f in $P/2026Q2/HG002-SPRQ-Nx/Use1/hifi_reads/m84031_260504_231011_s1.hifi_re
 done
 get https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz \
     ref/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz
-for s in HG002_NA24385_son/NISTv4.2.1/GRCh38/HG002 HG003_NA24149_father/NISTv4.2.1/GRCh38/HG003; do
-    for f in _GRCh38_1_22_v4.2.1_benchmark.vcf.gz _GRCh38_1_22_v4.2.1_benchmark.vcf.gz.tbi \
-             _GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed; do
-        get $G/release/AshkenazimTrio/$s$f truth/giab/$(basename $s)$f
-    done
+for f in HG003_GRCh38_1_22_v4.2.1_benchmark.vcf.gz HG003_GRCh38_1_22_v4.2.1_benchmark.vcf.gz.tbi \
+         HG003_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed; do
+    get $G/release/AshkenazimTrio/HG003_NA24149_father/NISTv4.2.1/GRCh38/$f truth/giab/$f
 done
 for f in smvar.vcf.gz smvar.vcf.gz.tbi smvar.benchmark.bed stvar.vcf.gz stvar.vcf.gz.tbi stvar.benchmark.bed; do
-    get $G/data/AshkenazimTrio/analysis/NIST_HG002_DraftBenchmark_defrabbV0.019-20241113/GRCh38_HG2-T2TQ100-V1.1_$f \
-        truth/q100/GRCh38_HG2-T2TQ100-V1.1_$f
+    get $G/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/HG002_GRCh38_v5.0q_$f truth/giab/HG002_GRCh38_v5.0q_$f
 done
 # the stratifications: the TSV and the files of the GIAB md5 list (checked here)
 S=$G/release/genome-stratifications/v2.0
@@ -130,14 +118,12 @@ f901a5b5d5e12ddc72c0d4ccc1db4bea  reads/m84031_260504_231011_s1.hifi_reads.bc200
 f53c07efc4d95449ec003fadf3527dd7  reads/m84039_241002_000337_s3.hifi_reads.bc2020.bam
 bf09ef672e09c1c893f02894c5ef5a8e  reads/m84039_241002_000337_s3.hifi_reads.bc2020.bam.pbi
 a08035b6a6e31780e96a34008ff21bd6  ref/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz
-dc750b3807d4af1f7ffec852e9c2f771  truth/giab/HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz
-97265e922a97c69a0391cf3f92a89b8b  truth/giab/HG002_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed
 ea98d8b9de762e050e34666462bf3452  truth/giab/HG003_GRCh38_1_22_v4.2.1_benchmark.vcf.gz
 26f7a0a353c653e4e2979654586110b1  truth/giab/HG003_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed
-a77065ecb99ece71939be763d7811209  truth/q100/GRCh38_HG2-T2TQ100-V1.1_smvar.vcf.gz
-77a7f0b49d8bbbab16d346cf1a086ba4  truth/q100/GRCh38_HG2-T2TQ100-V1.1_smvar.benchmark.bed
-bdaf852698e58dcedcd4b6552d7ab47a  truth/q100/GRCh38_HG2-T2TQ100-V1.1_stvar.vcf.gz
-2ea7eb62a5c7a31d7d4163d8966d07f2  truth/q100/GRCh38_HG2-T2TQ100-V1.1_stvar.benchmark.bed
+c71acc71069bf7cd7f51eb8fb0c1a1ab  truth/giab/HG002_GRCh38_v5.0q_smvar.vcf.gz
+3366858af85875cbb3c579412ffa4c56  truth/giab/HG002_GRCh38_v5.0q_smvar.benchmark.bed
+34dbeeac5eb3fc09e94c5cb8cfe9e24f  truth/giab/HG002_GRCh38_v5.0q_stvar.vcf.gz
+55fc11c80ff376c0a8da99d0c69004f3  truth/giab/HG002_GRCh38_v5.0q_stvar.benchmark.bed
 d698d9333c74207ac141ff272679d402  truth/strata/GRCh38/v2.0-GRCh38-stratifications.tsv
 EOF
 ```
@@ -151,7 +137,7 @@ zcat ref/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz > $REF
 samtools faidx $REF
 pbalign index -j 256 $REF ref/GRCh38.pai                            # for A and C
 pbalign index -j 256 --preset CONTIG $REF ref/GRCh38.contig.pai     # for B
-for b in truth/giab/*.bed truth/q100/*.bed; do bgzip -f $b && tabix -p bed $b.gz; done
+for b in truth/giab/*.bed; do bgzip -f $b && tabix -p bed $b.gz; done
 ```
 
 ## 4. Read sets
@@ -212,18 +198,17 @@ Threads as in [Method](method.md). For Cheapest:
 
 ## 6. Scoring
 
-For the read set of section 5 (set `SET` again in a new shell). HG003 has only the GIAB v4.2.1 truth: no T2T-Q100 truth
-and no SV truth exist for it. pbtruvari scores the SVs of A and B; pbdv (C) calls no SVs.
+For the read set of section 5 (set `SET` again in a new shell). HG002 is scored against GIAB v5.0q (small variants and
+SVs), HG003 against GIAB v4.2.1 (small variants only). pbtruvari scores the SVs of A and B; pbdv (C) calls no SVs.
 
 ```bash
 SET=hg002.90G
 cd $PBLAB/runs/$SET
 REF=$PBLAB/ref/human_GRCh38_no_alt_analysis_set.fasta
 STRATA=$PBLAB/truth/strata/GRCh38/v2.0-GRCh38-stratifications.tsv
-SAMPLE=$(echo ${SET%%.*} | tr a-z A-Z)                                  # HG002 or HG003
-V421=$PBLAB/truth/giab/${SAMPLE}_GRCh38_1_22_v4.2.1_benchmark
-SM=$PBLAB/truth/q100/GRCh38_HG2-T2TQ100-V1.1_smvar
-SV=$PBLAB/truth/q100/GRCh38_HG2-T2TQ100-V1.1_stvar
+SM=$PBLAB/truth/giab/HG002_GRCh38_v5.0q_smvar
+SV=$PBLAB/truth/giab/HG002_GRCh38_v5.0q_stvar
+V421=$PBLAB/truth/giab/HG003_GRCh38_1_22_v4.2.1_benchmark
 for X in A B C; do
     mkdir -p score/$X && cd score/$X
     # q.vcf.gz: pbcall writes chrX and chrY outside the PARs haploid (--haploid-xy); write them as homozygous
@@ -237,28 +222,29 @@ for X in A B C; do
             | bgzip > q.vcf.gz
     fi
     tabix -f -p vcf q.vcf.gz
-    # aq.vcf.gz for aardvark: PASS, no symbolic alleles, biallelic
-    bcftools view -f PASS -e 'ALT~"<"' q.vcf.gz | bcftools norm -m -any \
+    # aq.vcf.gz for aardvark: PASS, no symbolic alleles, no genotype of three alleles, biallelic
+    bcftools view -f PASS -e 'ALT~"<" || FMT/GT~"[|/].*[|/]"' q.vcf.gz | bcftools norm -m -any \
         | bcftools annotate -x INFO/SVTYPE,INFO/SVLEN,INFO/END -Oz --write-index=tbi -o aq.vcf.gz
 
-    # small variants, GIAB v4.2.1 -> v421.summary.csv (rows SNP/INDEL PASS), small_v421/summary.tsv
-    pbhappy $V421.vcf.gz q.vcf.gz --pass-only -r $REF -f ${V421}_noinconsistent.bed.gz --stratification $STRATA \
-        --engine=vcfeval --threads 64 -o v421
-    aardvark compare --preset small -r $REF -t $V421.vcf.gz -b ${V421}_noinconsistent.bed.gz -q aq.vcf.gz -o small_v421
-
-    if [ $SAMPLE = HG002 ]; then
-        # small variants, T2T-Q100 -> q100.summary.csv, small_q100/summary.tsv; all variants -> full/summary.tsv
+    if [[ $SET == hg003.* ]]; then
+        # GIAB v4.2.1 -> v421.summary.csv (all regions, rows SNP/INDEL PASS), small_v421/summary.tsv;
+        # outside segmental duplications: v421.extended.csv, Subset GRCh38_notinsegdups.bed.gz
+        pbhappy $V421.vcf.gz q.vcf.gz --pass-only -r $REF -f ${V421}_noinconsistent.bed.gz --stratification $STRATA \
+            --engine=vcfeval --threads 256 -o v421
+        aardvark compare --preset small -r $REF -t $V421.vcf.gz -b ${V421}_noinconsistent.bed.gz -q aq.vcf.gz -o small_v421
+    else
+        # small variants, GIAB v5.0q -> v50q.summary.csv, small/summary.tsv; all variants -> full/summary.tsv
         pbhappy $SM.vcf.gz q.vcf.gz --pass-only -r $REF -f $SM.benchmark.bed.gz --stratification $STRATA \
-            --engine=vcfeval --star-as-ref --gender male --threads 64 -o q100
-        aardvark compare --preset small -r $REF -t $SM.vcf.gz -b $SM.benchmark.bed.gz -q aq.vcf.gz -o small_q100
+            --engine=vcfeval --star-as-ref --gender male --threads 256 -o v50q
+        aardvark compare --preset small -r $REF -t $SM.vcf.gz -b $SM.benchmark.bed.gz -q aq.vcf.gz -o small
         aardvark compare --preset large -r $REF -t $SV.vcf.gz -b $SV.benchmark.bed.gz -q aq.vcf.gz -o full
-        # SVs, T2T-Q100 -> tv/refine.variant_summary.json; truvari 4.2.2 gives the same records
+        # SVs, GIAB v5.0q -> tv/refine.variant_summary.json; truvari 4.2.2 gives the same records
         if [ $X != C ]; then
             bcftools norm -m-any -Oz --write-index=tbi -o split.vcf.gz ../../$X.vcf.gz
             pbtruvari bench --reference $REF --includebed $SV.benchmark.bed.gz --base $SV.vcf.gz --comp split.vcf.gz \
                 --output tv --passonly --pick ac --dup-to-ins -j 64
             pbtruvari refine --reference $REF --regions tv/candidate.refine.bed --recount --use-region-coords \
-                --use-original-vcfs --threads 64 --align mafft tv
+                --use-original-vcfs --threads 64 --align mafft --mafft-timeout 60 tv
         fi
     fi
     cd ../..
@@ -267,37 +253,16 @@ done
 
 aardvark reports in `summary.tsv`, rows GT and BASEPAIR of ALL, ALL, ALL.
 
-A or B only ([Accuracy](accuracy.md), HG002): the PASS SNPs that only one of A and B calls inside the GIAB v4.2.1
-regions; of those inside the T2T-Q100 regions, how many the T2T-Q100 truth has (same position, REF and ALT).
-
-```bash
-SET=hg002.90G
-cd $PBLAB/runs/$SET
-export LC_ALL=C
-snps() { bcftools view -v snps -i 'GT~"1"' -T $2 "${@:3}" $1 | bcftools norm -m -any \
-    | bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\n' | sort -u; }
-V421BED=$PBLAB/truth/giab/HG002_GRCh38_1_22_v4.2.1_benchmark_noinconsistent.bed.gz
-SM=$PBLAB/truth/q100/GRCh38_HG2-T2TQ100-V1.1_smvar
-snps score/A/q.vcf.gz $V421BED -f PASS > A.txt
-snps score/B/q.vcf.gz $V421BED -f PASS > B.txt
-snps $SM.vcf.gz $SM.benchmark.bed.gz > q100.txt
-comm -13 A.txt B.txt > Bonly.txt; comm -23 A.txt B.txt > Aonly.txt
-for f in Bonly Aonly; do
-    n=$(awk 'BEGIN{OFS="\t"} {print $1, $2-1, $2}' $f.txt | bedtools intersect -u -a - -b $SM.benchmark.bed.gz | wc -l)
-    echo "$f: $n in the T2T-Q100 regions, $(comm -12 $f.txt q100.txt | wc -l) of them in its truth"
-done
-```
-
 ## Check your results
 
 | Check                                  | 60 Gb                              | 90 Gb                              |
 | -------------------------------------- | ---------------------------------- | ---------------------------------- |
 | HG002 read set records (command below) | `13cbe0e62e5d3ad87b59121241bf666b` | `0f5f2c935447606145df3158027961fc` |
 | HG003 read set records                 | `55805c5ebc7507ccf3e64df9a5cab75e` | `0e61c87330a4534748f159318007f3c8` |
-| HG002 aligned BAM records, sorted      | `ba1780e7c4dba2fe197df7fa1fbdf541` | `accdc027a53fd6584668a59a3a7d7dcb` |
-| HG002 pbcall VCF records (A)           | `62b8e9759dd932413f4afcc8b5765aae` | `baf25a0a8428420c41232c3a29544f8f` |
-| HG002 pbcall VCF records (B)           | `daebda33e9d91a659a74b215b3e75223` | `4ff2011023adbf5e9e0c2d4af9ca3d8a` |
-| HG002 pbdv VCF records (RTX PRO 6000)  | `630dd0ea119aee9c434cb63f3204df76` | `f86c78480f516dde68464f97bc8ed202` |
+| HG002 aligned BAM records, sorted      | `8db327d5f11cf4da70fa7058d865f406` | `84caf0ff475d8fe4ff567231d426863c` |
+| HG002 pbcall VCF records (A)           | `abc3b0ebff2148f6a836891a683a8cbd` | `db0a1786277c24f56f34a4181f254048` |
+| HG002 pbcall VCF records (B)           | `4f1b66ecc229c6f3cce60cded93593fe` | `11e7843c9f9451c51f61603ce252de05` |
+| HG002 pbdv VCF records (RTX PRO 6000)  | `2b77c1ecd56738a7cdeef2a3dec54edf` | `ff305aadaa122b07693cb1bf3b5d1283` |
 | HG002 contigs `hap1.fa` md5            | `5299cd3bef1c3f4e37c1e74d2189ce47` | `48e12f68ea5e32658237bec2fe16fce9` |
 | HG002 contigs `hap2.fa` md5            | `31f1908aa8ec9d1a8c4a1f9adf2a91cd` | `8e5e07ee54eff4952fc0ac7cc27bff88` |
 

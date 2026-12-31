@@ -11,21 +11,21 @@ One AMD EPYC 9755 CPU, 128 cores + SMT, one RTX PRO 6000, `-j 128`.
 
 | Reads | pbdv time | Peak memory |
 | ----- | --------- | ----------- |
-| 60 Gb | **32 s**  | 87 GiB      |
-| 90 Gb | **36 s**  | 101 GiB     |
+| 60 Gb | **32 s**  | 69 GiB      |
+| 90 Gb | **34 s**  | 88 GiB      |
 
 ## Cheapest
 
-AWS EC2 g6.4xlarge spot instance (16 vCPU, 64 GiB, 1 NVIDIA L4, `-j 16`), 2026-11-30. Compute cost: the pbdv run at the
-spot price of that day: 60 Gb in us-east-1d ($0.9926/h), 90 Gb in us-east-1f ($1.0430/h).
+AWS EC2 g6.4xlarge spot instance (16 vCPU, 64 GiB, 1 NVIDIA L4, `-j 16`), 2026-12-31. Compute cost: the pbdv run at the
+spot price of that day: $0.8671/h in us-east-1a.
 
 | Reads | pbdv time    | Compute cost | Peak memory |
 | ----- | ------------ | ------------ | ----------- |
-| 60 Gb | **3:39 min** | **$0.060**   | 35 GiB      |
-| 90 Gb | **4:27 min** | **$0.077**   | 42 GiB      |
+| 60 Gb | **3:26 min** | **$0.050**   | 31 GiB      |
+| 90 Gb | **4:15 min** | **$0.061**   | 37 GiB      |
 
-The whole instance, from launch to shutdown: 60 Gb 5:33 min ($0.092), 90 Gb 6:37 min ($0.115). That is start, fetch from
-S3, the pbdv run and the upload of the VCF and gVCF to S3. The 16 vCPU were 82–85% busy during pbdv.
+The whole instance, from launch to shutdown: 60 Gb 5:27 min ($0.079), 90 Gb 6:33 min ($0.095). That is start, fetch from
+S3, the pbdv run and the upload of the VCF and gVCF to S3. The 16 vCPU were 84% busy during pbdv.
 
 - Accuracy: [Accuracy](accuracy.md) (workflow C, the VCF of Fastest).
 - GPU models can differ in the last bits of floating point. So the VCF of an L4 is not byte-identical to the VCF of an
@@ -36,6 +36,6 @@ pbdv run --device gpu --gpu-id 0 -j 128 --ref human_GRCh38_no_alt_analysis_set.f
     --output-vcf small.vcf --output-gvcf small.g.vcf aligned.bam
 ```
 
-Download: release [20261210](../README.md#downloads).
+Download: release [20261230](../README.md#downloads).
 
 [Back to the overview](../README.md)

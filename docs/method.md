@@ -34,14 +34,14 @@ pbcall with the assembly) ran on one instance, one after the other.
 ## Runs
 
 - pbalign, HG002 read alignment (Fastest): 1 warmup run, then 3 timed runs per row; the tables show the median.
-- pbhifiasm (Fastest): 1 warmup run, then 1 timed run; both gave the same contigs.
+- pbhifiasm (Fastest): 1 warmup run, then 1 timed run (90 Gb: 2 timed runs, the mean); all gave the same contigs.
 - All other Fastest rows (contig alignment, lift, pbcall, pbdv, pbhappy, pbtruvari, the other genomes): one timed run
   each, after the inputs were read into memory.
 - Cheapest: each instance starts cold. pbalign: the mean of 3 instances per data set; pbhifiasm: the mean of
   2 instances per data set; pbcall, pbdv and the assembly route: one instance per data set.
 - Time is the wall clock of the tool's command. Peak memory is max RSS.
-- Compute cost = the time of the tool's run × the spot price per hour of the instance on that day (us-east-1). It uses
-  the exact seconds; the tables round the time to whole seconds. The tool pages also give the whole instance, from
+- Compute cost = the time of the tool's run × the spot price per hour of the instance on that day (us-east-1, the lowest
+  price of the runs). It uses the exact seconds; the tables round the time to whole seconds. The tool pages also give the whole instance, from
   launch to shutdown.
 - Accuracy: workflow C is the pbdv VCF of the Fastest run (RTX PRO 6000). On 2026-11-30, the L4 VCF of Cheapest differed
   from the Fastest VCF of the same BAM in the last bits of floating point; their scores differed by at most 9 variants
@@ -49,18 +49,18 @@ pbcall with the assembly) ran on one instance, one after the other.
 
 ## Versions
 
-Measured 2026-12-10 to 2026-12-11 (pbalign HiFi Cheapest: 2026-12-03; pbhifiasm and pbdv Cheapest: 2026-11-30; each table gives its date). Release [20261210](../README.md#downloads) ships these builds:
+Fastest and Accuracy: measured 2026-12-30; Cheapest: 2026-12-31. Release [20261230](../README.md#downloads) ships these builds:
 
-| Tool      | Commit  | Note                                                                                                               |
-| --------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| pbalign   | ef4d30c |                                                                                                                    |
-| pbhifiasm | 3e6762c | the CPU build, with mimalloc v3; gives the same contigs as 20261204                                                |
-| pbdv      | 0ecfbaf | Cheapest ran 524b26f (the same VCF; the later commits change the help and small hosts)                              |
-| pbhappy   | 91377bb | reads IUPAC codes in the reference as N                                                                            |
-| pbtruvari | c20eb62 |                                                                                                                    |
-| pbsamoa   | d95c9dc |                                                                                                                    |
-| pbcall    | 076f971 | preview metrics, not part of the release; version 1.19.0; CPU only; its panel (221 samples, without HG002, HG003, HG004) is built in |
+| Tool      | Version | Commit  | Note                                                                                                                 |
+| --------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| pbalign   | 26.4.99 | 6291aba |                                                                                                                      |
+| pbhifiasm | 26.4.99 | 7d1f8a1 | the CPU build, with mimalloc v3; the same contigs as 20261210                                                        |
+| pbdv      | 26.3.99 | 097e403 |                                                                                                                      |
+| pbhappy   | 26.3.99 | 91377bb | reads IUPAC codes in the reference as N                                                                              |
+| pbtruvari | 26.3.99 | c20eb62 |                                                                                                                      |
+| pbsamoa   | 26.3.99 | 2924033 |                                                                                                                      |
+| pbcall    | 26.4.1  | 4ad02c0 | preview metrics, not part of the release; CPU only; its panel (221 samples, without HG002, HG003, HG004) is built in |
 
-pbcall reports version 1.19.0, the other tools 26.3.99. Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#2-software)).
+Other tools: bcftools 1.23, aardvark v1.2.0 ([Reproduce](reproduce.md#2-software)).
 
 [Back to the overview](../README.md)

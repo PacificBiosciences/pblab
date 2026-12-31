@@ -2,11 +2,25 @@
 
 The important changes of each pblab release, newest first. The commits of each build: [Method](docs/method.md#versions).
 
+## 20261230 (2026-12-31)
+
+- pbalign is faster for HiFi reads, contigs and the lift. The GRCh38 index is 45% smaller; make it again with
+  `pbalign index` to get this. New options: `--chunk`, `--split-by-sample`, `--input-reference` and `--log-interval`.
+- pbalign `--preset TRANSCRIPT` finds more junctions near the ends of a read without an annotation, and needs much less
+  memory. Correction: the transcript time on the pages of 20261210 (1:43 min) came from an earlier build. That release
+  takes 3:31 min for the 52.3 M reads, this one 2:16 min. The comparison with other aligners is removed.
+- pbhifiasm has trio binning (`--pat-yak`, `--mat-yak`). It keeps all repeated k-mers when the k-mer histogram has no peak,
+  as hifiasm does.
+- pbdv reads several BAM or CRAM files of one sample from a FOFN.
+- All numbers are measured again. HG002 is now scored against GIAB v5.0q only, because NIST lists v4.2.1 as deprecated for
+  HG002.
+- License: the Pacific Biosciences Software License Agreement (`LICENSE.md`). The archive also has the license texts of
+  the included code (`THIRD-PARTY/`).
+
 ## 20261210 (2026-12-10)
 
 - pbalign `--preset TRANSCRIPT` spliced RNA alignment overhaul (microexon rescue, terminal and duplicated exon recovery,
-  parallel BED loader, splice DP cache): 52.3 M WTC11 Kinnex FLNC reads in 1:43 min unsorted, 96.26% spliced reads with
-  all junctions in GENCODE v50 (~27–29× faster than pbmm2 and ~46–48× faster than minimap2).
+  parallel BED loader, splice DP cache): time corrected in 20261230.
 - pbalign HiFi read alignment and GRCh38 indexing are faster (60 Gb unsorted 18 s, 90 Gb unsorted 27 s, HIFI index 2.2 s),
   adds `--haplotag` in one-step `align --assembly-index`, and speeds up `--preset SUBREAD`.
 - pbhappy fixes haploid query genotypes, makes `-f` optional, and skips VCF records with ploidy > 2 with a warning.
